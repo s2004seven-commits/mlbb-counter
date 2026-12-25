@@ -1,0 +1,2462 @@
+{
+  "meta": {
+    "lastUpdated": "2026-12-23",
+    "patch": "2.2.38",
+    "season": 43,
+    "source": "https://mlbbhub.com/md/heroes",
+    "snapshot": "2026-12-21T10:06:04.543Z",
+    "count": 134,
+    "threat_labels": {
+      "heal": "Curación / regeneración",
+      "shield": "Escudos",
+      "burst_magic": "Ráfaga mágica",
+      "sustained_magic": "Daño mágico sostenido",
+      "crit": "Críticos",
+      "attack_speed": "Velocidad de ataque",
+      "phys_skill": "Habilidades físicas",
+      "burst_phys": "Ráfaga física",
+      "cc": "Control de masas",
+      "true_damage": "Daño verdadero",
+      "high_hp": "Vida alta / tanque",
+      "iniciacion": "Iniciación",
+      "phys_dps": "DPS físico sostenido",
+      "anti_heal": "Anti-curación",
+      "cc_resist": "Resistencia al control",
+      "movilidad": "Movilidad",
+      "poke": "Pokeo",
+      "ulti_cd": "Enfriamiento de Ultimate"
+    }
+  },
+  "heroes": [
+    {
+      "id": "aamon",
+      "name_en": "Aamon",
+      "roles": [
+        "Assassin"
+      ],
+      "name_es": "Aamon",
+      "primary_threats": [
+        "burst_magic"
+      ],
+      "secondary_threats": [
+        "movilidad"
+      ]
+    },
+    {
+      "id": "akai",
+      "name_en": "Akai",
+      "roles": [
+        "Tank"
+      ],
+      "name_es": "Akai",
+      "primary_threats": [
+        "cc",
+        "iniciacion"
+      ],
+      "secondary_threats": [],
+      "build_profile": {
+        "core_items": [
+          "dominance-ice",
+          "guardian-helmet"
+        ],
+        "core_items_names": [
+          "Dominance Ice",
+          "Guardian Helmet"
+        ],
+        "self_tags": [
+          "initiator",
+          "ulti_reliant"
+        ],
+        "roam_blessing": "conceal"
+      }
+    },
+    {
+      "id": "aldous",
+      "name_en": "Aldous",
+      "roles": [
+        "Fighter"
+      ],
+      "name_es": "Aldous",
+      "primary_threats": [
+        "burst_phys",
+        "phys_skill"
+      ],
+      "secondary_threats": [
+        "shield"
+      ]
+    },
+    {
+      "id": "alice",
+      "name_en": "Alice",
+      "roles": [
+        "Mage",
+        "Tank"
+      ],
+      "name_es": "Alice",
+      "primary_threats": [
+        "sustained_magic",
+        "heal"
+      ],
+      "secondary_threats": [
+        "shield"
+      ],
+      "build_profile": {
+        "core_items": [
+          "oracle",
+          "dominance-ice"
+        ],
+        "core_items_names": [
+          "Oracle",
+          "Dominance Ice"
+        ],
+        "self_tags": [
+          "self_heal",
+          "hybrid_tank"
+        ],
+        "roam_blessing": "encourage"
+      }
+    },
+    {
+      "id": "alpha",
+      "name_en": "Alpha",
+      "roles": [
+        "Fighter"
+      ],
+      "name_es": "Alpha",
+      "primary_threats": [
+        "phys_skill",
+        "heal",
+        "true_damage"
+      ],
+      "secondary_threats": [
+        "cc"
+      ]
+    },
+    {
+      "id": "alucard",
+      "name_en": "Alucard",
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "name_es": "Alucard",
+      "primary_threats": [
+        "heal",
+        "phys_skill",
+        "burst_phys"
+      ],
+      "secondary_threats": []
+    },
+    {
+      "id": "angela",
+      "name_en": "Angela",
+      "roles": [
+        "Support"
+      ],
+      "name_es": "Angela",
+      "primary_threats": [
+        "shield",
+        "heal"
+      ],
+      "secondary_threats": [
+        "cc"
+      ]
+    },
+    {
+      "id": "argus",
+      "name_en": "Argus",
+      "roles": [
+        "Fighter"
+      ],
+      "name_es": "Argus",
+      "primary_threats": [
+        "attack_speed",
+        "crit"
+      ],
+      "secondary_threats": [
+        "movilidad"
+      ]
+    },
+    {
+      "id": "arlott",
+      "name_en": "Arlott",
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "name_es": "Arlott",
+      "primary_threats": [
+        "phys_skill",
+        "cc"
+      ],
+      "secondary_threats": [
+        "heal",
+        "movilidad"
+      ]
+    },
+    {
+      "id": "atlas",
+      "name_en": "Atlas",
+      "roles": [
+        "Tank"
+      ],
+      "name_es": "Atlas",
+      "primary_threats": [
+        "cc",
+        "iniciacion"
+      ],
+      "secondary_threats": [],
+      "build_profile": {
+        "core_items": [
+          "dominance-ice",
+          "fleeting-time"
+        ],
+        "core_items_names": [
+          "Dominance Ice",
+          "Fleeting Time"
+        ],
+        "self_tags": [
+          "initiator",
+          "ulti_reliant"
+        ],
+        "roam_blessing": "conceal"
+      }
+    },
+    {
+      "id": "aulus",
+      "name_en": "Aulus",
+      "roles": [
+        "Fighter"
+      ],
+      "name_es": "Aulus",
+      "primary_threats": [
+        "attack_speed",
+        "crit"
+      ],
+      "secondary_threats": [
+        "phys_dps"
+      ]
+    },
+    {
+      "id": "aurora",
+      "name_en": "Aurora",
+      "roles": [
+        "Mage"
+      ],
+      "name_es": "Aurora",
+      "primary_threats": [
+        "burst_magic",
+        "cc"
+      ],
+      "secondary_threats": []
+    },
+    {
+      "id": "badang",
+      "name_en": "Badang",
+      "roles": [
+        "Fighter"
+      ],
+      "name_es": "Badang",
+      "primary_threats": [
+        "phys_skill",
+        "cc"
+      ],
+      "secondary_threats": [
+        "shield"
+      ]
+    },
+    {
+      "id": "balmond",
+      "name_en": "Balmond",
+      "roles": [
+        "Fighter"
+      ],
+      "name_es": "Balmond",
+      "primary_threats": [
+        "phys_skill",
+        "heal",
+        "true_damage"
+      ],
+      "secondary_threats": []
+    },
+    {
+      "id": "bane",
+      "name_en": "Bane",
+      "roles": [
+        "Fighter",
+        "Mage"
+      ],
+      "name_es": "Bane",
+      "primary_threats": [
+        "phys_skill",
+        "burst_magic"
+      ],
+      "secondary_threats": [
+        "heal"
+      ]
+    },
+    {
+      "id": "barats",
+      "name_en": "Barats",
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "name_es": "Barats",
+      "primary_threats": [
+        "cc",
+        "phys_skill"
+      ],
+      "secondary_threats": [
+        "sustained_magic"
+      ],
+      "build_profile": {
+        "core_items": [
+          "thunder-belt",
+          "guardian-helmet"
+        ],
+        "core_items_names": [
+          "Thunder Belt",
+          "Guardian Helmet"
+        ],
+        "self_tags": [
+          "hp_scaler",
+          "basic_weaver"
+        ],
+        "roam_blessing": "encourage"
+      }
+    },
+    {
+      "id": "baxia",
+      "name_en": "Baxia",
+      "roles": [
+        "Tank"
+      ],
+      "name_es": "Baxia",
+      "primary_threats": [
+        "anti_heal",
+        "sustained_magic"
+      ],
+      "secondary_threats": [
+        "cc"
+      ],
+      "build_profile": {
+        "core_items": [
+          "dominance-ice",
+          "cursed-helmet"
+        ],
+        "core_items_names": [
+          "Dominance Ice",
+          "Cursed Helmet"
+        ],
+        "self_tags": [
+          "anti_heal_passive",
+          "initiator"
+        ],
+        "roam_blessing": "encourage"
+      }
+    },
+    {
+      "id": "beatrix",
+      "name_en": "Beatrix",
+      "roles": [
+        "Marksman"
+      ],
+      "name_es": "Beatrix",
+      "primary_threats": [
+        "burst_phys",
+        "phys_skill",
+        "attack_speed"
+      ],
+      "secondary_threats": []
+    },
+    {
+      "id": "belerick",
+      "name_en": "Belerick",
+      "roles": [
+        "Tank"
+      ],
+      "name_es": "Belerick",
+      "primary_threats": [
+        "cc"
+      ],
+      "secondary_threats": [
+        "sustained_magic",
+        "heal"
+      ],
+      "build_profile": {
+        "core_items": [
+          "blade-armor",
+          "guardian-helmet",
+          "thunder-belt"
+        ],
+        "core_items_names": [
+          "Blade Armor",
+          "Guardian Helmet",
+          "Thunder Belt"
+        ],
+        "self_tags": [
+          "hp_scaler",
+          "basic_weaver"
+        ],
+        "roam_blessing": "encourage"
+      }
+    },
+    {
+      "id": "benedetta",
+      "name_en": "Benedetta",
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "name_es": "Benedetta",
+      "primary_threats": [
+        "phys_skill",
+        "burst_phys"
+      ],
+      "secondary_threats": [
+        "movilidad"
+      ]
+    },
+    {
+      "id": "brody",
+      "name_en": "Brody",
+      "roles": [
+        "Marksman"
+      ],
+      "name_es": "Brody",
+      "primary_threats": [
+        "burst_phys",
+        "phys_skill"
+      ],
+      "secondary_threats": [
+        "cc"
+      ]
+    },
+    {
+      "id": "bruno",
+      "name_en": "Bruno",
+      "roles": [
+        "Marksman"
+      ],
+      "name_es": "Bruno",
+      "primary_threats": [
+        "crit",
+        "attack_speed"
+      ],
+      "secondary_threats": []
+    },
+    {
+      "id": "carmilla",
+      "name_en": "Carmilla",
+      "roles": [
+        "Tank",
+        "Support"
+      ],
+      "name_es": "Carmilla",
+      "primary_threats": [
+        "cc",
+        "iniciacion"
+      ],
+      "secondary_threats": [
+        "heal"
+      ],
+      "build_profile": {
+        "core_items": [
+          "dominance-ice",
+          "oracle"
+        ],
+        "core_items_names": [
+          "Dominance Ice",
+          "Oracle"
+        ],
+        "self_tags": [
+          "initiator",
+          "self_heal",
+          "ulti_reliant"
+        ],
+        "roam_blessing": "conceal"
+      }
+    },
+    {
+      "id": "cecilion",
+      "name_en": "Cecilion",
+      "roles": [
+        "Mage"
+      ],
+      "name_es": "Cecilion",
+      "primary_threats": [
+        "burst_magic"
+      ],
+      "secondary_threats": [
+        "poke"
+      ]
+    },
+    {
+      "id": "change",
+      "name_en": "Chang'e",
+      "roles": [
+        "Mage"
+      ],
+      "name_es": "Chang'e",
+      "aliases": [
+        "Change"
+      ],
+      "primary_threats": [
+        "sustained_magic"
+      ],
+      "secondary_threats": [
+        "shield",
+        "poke"
+      ]
+    },
+    {
+      "id": "chip",
+      "name_en": "Chip",
+      "roles": [
+        "Tank",
+        "Support"
+      ],
+      "name_es": "Chip",
+      "primary_threats": [
+        "cc",
+        "iniciacion"
+      ],
+      "secondary_threats": [
+        "shield"
+      ],
+      "build_profile": {
+        "core_items": [
+          "thunder-belt",
+          "dominance-ice"
+        ],
+        "core_items_names": [
+          "Thunder Belt",
+          "Dominance Ice"
+        ],
+        "self_tags": [
+          "basic_weaver",
+          "initiator"
+        ],
+        "roam_blessing": "encourage"
+      }
+    },
+    {
+      "id": "chou",
+      "name_en": "Chou",
+      "roles": [
+        "Fighter"
+      ],
+      "name_es": "Chou",
+      "primary_threats": [
+        "phys_skill",
+        "cc"
+      ],
+      "secondary_threats": [
+        "movilidad"
+      ]
+    },
+    {
+      "id": "cici",
+      "name_en": "Cici",
+      "roles": [
+        "Fighter"
+      ],
+      "name_es": "Cici",
+      "primary_threats": [
+        "phys_skill",
+        "heal"
+      ],
+      "secondary_threats": [
+        "movilidad"
+      ]
+    },
+    {
+      "id": "claude",
+      "name_en": "Claude",
+      "roles": [
+        "Marksman"
+      ],
+      "name_es": "Claude",
+      "primary_threats": [
+        "attack_speed",
+        "phys_dps"
+      ],
+      "secondary_threats": [
+        "movilidad"
+      ]
+    },
+    {
+      "id": "clint",
+      "name_en": "Clint",
+      "roles": [
+        "Marksman"
+      ],
+      "name_es": "Clint",
+      "primary_threats": [
+        "burst_phys",
+        "phys_skill"
+      ],
+      "secondary_threats": []
+    },
+    {
+      "id": "cyclops",
+      "name_en": "Cyclops",
+      "roles": [
+        "Mage"
+      ],
+      "name_es": "Cyclops",
+      "primary_threats": [
+        "sustained_magic"
+      ],
+      "secondary_threats": [
+        "heal"
+      ]
+    },
+    {
+      "id": "diggie",
+      "name_en": "Diggie",
+      "roles": [
+        "Support"
+      ],
+      "name_es": "Diggie",
+      "primary_threats": [
+        "cc_resist",
+        "poke"
+      ],
+      "secondary_threats": [
+        "shield"
+      ]
+    },
+    {
+      "id": "dori",
+      "name_en": "Dori",
+      "roles": [
+        "Mage"
+      ],
+      "name_es": "Dori",
+      "primary_threats": [
+        "burst_magic",
+        "sustained_magic"
+      ],
+      "secondary_threats": [
+        "cc",
+        "shield"
+      ]
+    },
+    {
+      "id": "dyrroth",
+      "name_en": "Dyrroth",
+      "roles": [
+        "Fighter"
+      ],
+      "name_es": "Dyrroth",
+      "primary_threats": [
+        "phys_skill",
+        "burst_phys"
+      ],
+      "secondary_threats": [
+        "heal"
+      ]
+    },
+    {
+      "id": "edith",
+      "name_en": "Edith",
+      "roles": [
+        "Marksman",
+        "Tank"
+      ],
+      "name_es": "Edith",
+      "primary_threats": [
+        "cc",
+        "sustained_magic"
+      ],
+      "secondary_threats": [
+        "attack_speed",
+        "shield"
+      ],
+      "build_profile": {
+        "core_items": [
+          "thunder-belt",
+          "dominance-ice"
+        ],
+        "core_items_names": [
+          "Thunder Belt",
+          "Dominance Ice"
+        ],
+        "self_tags": [
+          "basic_weaver",
+          "hybrid_tank"
+        ],
+        "roam_blessing": "encourage"
+      }
+    },
+    {
+      "id": "esmeralda",
+      "name_en": "Esmeralda",
+      "roles": [
+        "Mage",
+        "Tank"
+      ],
+      "name_es": "Esmeralda",
+      "primary_threats": [
+        "sustained_magic",
+        "shield"
+      ],
+      "secondary_threats": [
+        "heal"
+      ],
+      "build_profile": {
+        "core_items": [
+          "oracle",
+          "dominance-ice"
+        ],
+        "core_items_names": [
+          "Oracle",
+          "Dominance Ice"
+        ],
+        "self_tags": [
+          "self_shield",
+          "hybrid_tank"
+        ],
+        "roam_blessing": "encourage"
+      }
+    },
+    {
+      "id": "estes",
+      "name_en": "Estes",
+      "roles": [
+        "Support"
+      ],
+      "name_es": "Estes",
+      "primary_threats": [
+        "heal"
+      ],
+      "secondary_threats": []
+    },
+    {
+      "id": "eudora",
+      "name_en": "Eudora",
+      "roles": [
+        "Mage"
+      ],
+      "name_es": "Eudora",
+      "primary_threats": [
+        "burst_magic",
+        "cc"
+      ],
+      "secondary_threats": []
+    },
+    {
+      "id": "fanny",
+      "name_en": "Fanny",
+      "roles": [
+        "Assassin"
+      ],
+      "name_es": "Fanny",
+      "primary_threats": [
+        "burst_phys",
+        "phys_skill"
+      ],
+      "secondary_threats": [
+        "movilidad"
+      ]
+    },
+    {
+      "id": "faramis",
+      "name_en": "Faramis",
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "name_es": "Faramis",
+      "primary_threats": [
+        "burst_magic",
+        "shield"
+      ],
+      "secondary_threats": [
+        "cc"
+      ]
+    },
+    {
+      "id": "floryn",
+      "name_en": "Floryn",
+      "roles": [
+        "Support"
+      ],
+      "name_es": "Floryn",
+      "primary_threats": [
+        "heal"
+      ],
+      "secondary_threats": [
+        "cc"
+      ]
+    },
+    {
+      "id": "franco",
+      "name_en": "Franco",
+      "roles": [
+        "Tank"
+      ],
+      "name_es": "Franco",
+      "primary_threats": [
+        "cc",
+        "iniciacion"
+      ],
+      "secondary_threats": [],
+      "build_profile": {
+        "core_items": [
+          "guardian-helmet",
+          "immortality"
+        ],
+        "core_items_names": [
+          "Guardian Helmet",
+          "Immortality"
+        ],
+        "self_tags": [
+          "initiator",
+          "ulti_reliant"
+        ],
+        "roam_blessing": "conceal"
+      }
+    },
+    {
+      "id": "fredrinn",
+      "name_en": "Fredrinn",
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "name_es": "Fredrinn",
+      "primary_threats": [
+        "cc",
+        "heal",
+        "phys_skill"
+      ],
+      "secondary_threats": [],
+      "build_profile": {
+        "core_items": [
+          "guardian-helmet",
+          "oracle",
+          "thunder-belt"
+        ],
+        "core_items_names": [
+          "Guardian Helmet",
+          "Oracle",
+          "Thunder Belt"
+        ],
+        "self_tags": [
+          "hp_scaler",
+          "self_heal",
+          "basic_weaver"
+        ],
+        "roam_blessing": "encourage"
+      }
+    },
+    {
+      "id": "freya",
+      "name_en": "Freya",
+      "roles": [
+        "Fighter"
+      ],
+      "name_es": "Freya",
+      "primary_threats": [
+        "attack_speed",
+        "phys_dps"
+      ],
+      "secondary_threats": [
+        "shield",
+        "cc"
+      ]
+    },
+    {
+      "id": "gatotkaca",
+      "name_en": "Gatotkaca",
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "name_es": "Gatotkaca",
+      "primary_threats": [
+        "cc",
+        "sustained_magic"
+      ],
+      "secondary_threats": [
+        "heal"
+      ],
+      "build_profile": {
+        "core_items": [
+          "thunder-belt",
+          "dominance-ice",
+          "oracle"
+        ],
+        "core_items_names": [
+          "Thunder Belt",
+          "Dominance Ice",
+          "Oracle"
+        ],
+        "self_tags": [
+          "basic_weaver",
+          "self_heal",
+          "initiator"
+        ],
+        "roam_blessing": "conceal"
+      }
+    },
+    {
+      "id": "gloo",
+      "name_en": "Gloo",
+      "roles": [
+        "Tank"
+      ],
+      "name_es": "Gloo",
+      "primary_threats": [
+        "sustained_magic",
+        "cc"
+      ],
+      "secondary_threats": [
+        "heal"
+      ],
+      "build_profile": {
+        "core_items": [
+          "guardian-helmet",
+          "cursed-helmet",
+          "dominance-ice"
+        ],
+        "core_items_names": [
+          "Guardian Helmet",
+          "Cursed Helmet",
+          "Dominance Ice"
+        ],
+        "self_tags": [
+          "hp_scaler",
+          "self_heal"
+        ],
+        "roam_blessing": "encourage"
+      }
+    },
+    {
+      "id": "gord",
+      "name_en": "Gord",
+      "roles": [
+        "Mage"
+      ],
+      "name_es": "Gord",
+      "primary_threats": [
+        "sustained_magic",
+        "true_damage"
+      ],
+      "secondary_threats": [
+        "cc"
+      ]
+    },
+    {
+      "id": "granger",
+      "name_en": "Granger",
+      "roles": [
+        "Marksman"
+      ],
+      "name_es": "Granger",
+      "primary_threats": [
+        "burst_phys",
+        "phys_skill"
+      ],
+      "secondary_threats": [
+        "movilidad"
+      ]
+    },
+    {
+      "id": "grock",
+      "name_en": "Grock",
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "name_es": "Grock",
+      "primary_threats": [
+        "phys_skill",
+        "cc"
+      ],
+      "secondary_threats": [
+        "burst_phys"
+      ],
+      "build_profile": {
+        "core_items": [
+          "thunder-belt",
+          "dominance-ice"
+        ],
+        "core_items_names": [
+          "Thunder Belt",
+          "Dominance Ice"
+        ],
+        "self_tags": [
+          "basic_weaver",
+          "initiator"
+        ],
+        "roam_blessing": "conceal"
+      }
+    },
+    {
+      "id": "guinevere",
+      "name_en": "Guinevere",
+      "roles": [
+        "Fighter"
+      ],
+      "name_es": "Guinevere",
+      "primary_threats": [
+        "burst_magic",
+        "cc"
+      ],
+      "secondary_threats": [
+        "movilidad"
+      ]
+    },
+    {
+      "id": "gusion",
+      "name_en": "Gusion",
+      "roles": [
+        "Assassin"
+      ],
+      "name_es": "Gusion",
+      "primary_threats": [
+        "burst_magic"
+      ],
+      "secondary_threats": [
+        "movilidad"
+      ]
+    },
+    {
+      "id": "hanabi",
+      "name_en": "Hanabi",
+      "roles": [
+        "Marksman"
+      ],
+      "name_es": "Hanabi",
+      "primary_threats": [
+        "attack_speed",
+        "phys_dps"
+      ],
+      "secondary_threats": [
+        "shield",
+        "cc"
+      ]
+    },
+    {
+      "id": "hanzo",
+      "name_en": "Hanzo",
+      "roles": [
+        "Assassin"
+      ],
+      "name_es": "Hanzo",
+      "primary_threats": [
+        "phys_skill",
+        "burst_phys"
+      ],
+      "secondary_threats": [
+        "movilidad"
+      ]
+    },
+    {
+      "id": "harith",
+      "name_en": "Harith",
+      "roles": [
+        "Mage"
+      ],
+      "name_es": "Harith",
+      "primary_threats": [
+        "sustained_magic",
+        "shield"
+      ],
+      "secondary_threats": [
+        "movilidad"
+      ]
+    },
+    {
+      "id": "harley",
+      "name_en": "Harley",
+      "roles": [
+        "Mage",
+        "Assassin"
+      ],
+      "name_es": "Harley",
+      "primary_threats": [
+        "burst_magic",
+        "sustained_magic"
+      ],
+      "secondary_threats": [
+        "movilidad"
+      ]
+    },
+    {
+      "id": "hayabusa",
+      "name_en": "Hayabusa",
+      "roles": [
+        "Assassin"
+      ],
+      "name_es": "Hayabusa",
+      "primary_threats": [
+        "burst_phys",
+        "phys_skill"
+      ],
+      "secondary_threats": [
+        "movilidad"
+      ]
+    },
+    {
+      "id": "helcurt",
+      "name_en": "Helcurt",
+      "roles": [
+        "Assassin"
+      ],
+      "name_es": "Helcurt",
+      "primary_threats": [
+        "burst_phys",
+        "phys_skill"
+      ],
+      "secondary_threats": [
+        "movilidad"
+      ]
+    },
+    {
+      "id": "hilda",
+      "name_en": "Hilda",
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "name_es": "Hilda",
+      "primary_threats": [
+        "phys_skill",
+        "heal"
+      ],
+      "secondary_threats": [
+        "shield",
+        "burst_phys"
+      ],
+      "build_profile": {
+        "core_items": [
+          "guardian-helmet",
+          "thunder-belt"
+        ],
+        "core_items_names": [
+          "Guardian Helmet",
+          "Thunder Belt"
+        ],
+        "self_tags": [
+          "self_heal",
+          "self_shield",
+          "basic_weaver"
+        ],
+        "roam_blessing": "encourage"
+      }
+    },
+    {
+      "id": "hirara",
+      "name_en": "Hirara",
+      "roles": [
+        "Assassin"
+      ],
+      "name_es": "Hirara",
+      "primary_threats": [
+        "phys_skill",
+        "burst_phys"
+      ],
+      "secondary_threats": [
+        "movilidad"
+      ]
+    },
+    {
+      "id": "hylos",
+      "name_en": "Hylos",
+      "roles": [
+        "Tank"
+      ],
+      "name_es": "Hylos",
+      "primary_threats": [
+        "sustained_magic",
+        "cc"
+      ],
+      "secondary_threats": [
+        "heal"
+      ],
+      "build_profile": {
+        "core_items": [
+          "guardian-helmet",
+          "thunder-belt",
+          "cursed-helmet"
+        ],
+        "core_items_names": [
+          "Guardian Helmet",
+          "Thunder Belt",
+          "Cursed Helmet"
+        ],
+        "self_tags": [
+          "hp_scaler",
+          "basic_weaver"
+        ],
+        "roam_blessing": "encourage"
+      }
+    },
+    {
+      "id": "irithel",
+      "name_en": "Irithel",
+      "roles": [
+        "Marksman"
+      ],
+      "name_es": "Irithel",
+      "primary_threats": [
+        "crit",
+        "attack_speed"
+      ],
+      "secondary_threats": [
+        "movilidad"
+      ]
+    },
+    {
+      "id": "ixia",
+      "name_en": "Ixia",
+      "roles": [
+        "Marksman"
+      ],
+      "name_es": "Ixia",
+      "primary_threats": [
+        "attack_speed",
+        "phys_dps"
+      ],
+      "secondary_threats": [
+        "heal",
+        "cc"
+      ]
+    },
+    {
+      "id": "jawhead",
+      "name_en": "Jawhead",
+      "roles": [
+        "Fighter"
+      ],
+      "name_es": "Jawhead",
+      "primary_threats": [
+        "phys_skill",
+        "cc"
+      ],
+      "secondary_threats": [
+        "burst_phys"
+      ]
+    },
+    {
+      "id": "johnson",
+      "name_en": "Johnson",
+      "roles": [
+        "Tank",
+        "Support"
+      ],
+      "name_es": "Johnson",
+      "primary_threats": [
+        "cc",
+        "iniciacion"
+      ],
+      "secondary_threats": [
+        "shield"
+      ],
+      "build_profile": {
+        "core_items": [
+          "blade-armor",
+          "dominance-ice",
+          "fleeting-time"
+        ],
+        "core_items_names": [
+          "Blade Armor",
+          "Dominance Ice",
+          "Fleeting Time"
+        ],
+        "self_tags": [
+          "initiator",
+          "ulti_reliant"
+        ],
+        "roam_blessing": "conceal"
+      }
+    },
+    {
+      "id": "joy",
+      "name_en": "Joy",
+      "roles": [
+        "Assassin"
+      ],
+      "name_es": "Joy",
+      "primary_threats": [
+        "burst_magic",
+        "sustained_magic"
+      ],
+      "secondary_threats": [
+        "movilidad"
+      ]
+    },
+    {
+      "id": "julian",
+      "name_en": "Julian",
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "name_es": "Julian",
+      "primary_threats": [
+        "burst_magic",
+        "phys_skill"
+      ],
+      "secondary_threats": [
+        "heal",
+        "cc"
+      ]
+    },
+    {
+      "id": "kadita",
+      "name_en": "Kadita",
+      "roles": [
+        "Mage",
+        "Assassin"
+      ],
+      "name_es": "Kadita",
+      "primary_threats": [
+        "burst_magic"
+      ],
+      "secondary_threats": [
+        "cc",
+        "movilidad"
+      ]
+    },
+    {
+      "id": "kagura",
+      "name_en": "Kagura",
+      "roles": [
+        "Mage"
+      ],
+      "name_es": "Kagura",
+      "primary_threats": [
+        "burst_magic"
+      ],
+      "secondary_threats": [
+        "cc",
+        "movilidad"
+      ]
+    },
+    {
+      "id": "kaja",
+      "name_en": "Kaja",
+      "roles": [
+        "Support"
+      ],
+      "name_es": "Kaja",
+      "primary_threats": [
+        "cc",
+        "iniciacion"
+      ],
+      "secondary_threats": [
+        "sustained_magic"
+      ]
+    },
+    {
+      "id": "kalea",
+      "name_en": "Kalea",
+      "roles": [
+        "Fighter",
+        "Support"
+      ],
+      "name_es": "Kalea",
+      "primary_threats": [
+        "cc",
+        "heal"
+      ],
+      "secondary_threats": [
+        "phys_skill"
+      ]
+    },
+    {
+      "id": "karina",
+      "name_en": "Karina",
+      "roles": [
+        "Assassin"
+      ],
+      "name_es": "Karina",
+      "primary_threats": [
+        "burst_magic",
+        "true_damage"
+      ],
+      "secondary_threats": [
+        "movilidad"
+      ]
+    },
+    {
+      "id": "karrie",
+      "name_en": "Karrie",
+      "roles": [
+        "Marksman"
+      ],
+      "name_es": "Karrie",
+      "primary_threats": [
+        "attack_speed",
+        "true_damage"
+      ],
+      "secondary_threats": [
+        "phys_dps"
+      ]
+    },
+    {
+      "id": "khaleed",
+      "name_en": "Khaleed",
+      "roles": [
+        "Fighter"
+      ],
+      "name_es": "Khaleed",
+      "primary_threats": [
+        "phys_skill",
+        "heal"
+      ],
+      "secondary_threats": [
+        "cc"
+      ]
+    },
+    {
+      "id": "khufra",
+      "name_en": "Khufra",
+      "roles": [
+        "Tank"
+      ],
+      "name_es": "Khufra",
+      "primary_threats": [
+        "cc",
+        "iniciacion"
+      ],
+      "secondary_threats": [],
+      "build_profile": {
+        "core_items": [
+          "thunder-belt",
+          "dominance-ice"
+        ],
+        "core_items_names": [
+          "Thunder Belt",
+          "Dominance Ice"
+        ],
+        "self_tags": [
+          "basic_weaver",
+          "initiator"
+        ],
+        "roam_blessing": "conceal"
+      }
+    },
+    {
+      "id": "kimmy",
+      "name_en": "Kimmy",
+      "roles": [
+        "Mage",
+        "Marksman"
+      ],
+      "name_es": "Kimmy",
+      "primary_threats": [
+        "sustained_magic",
+        "attack_speed"
+      ],
+      "secondary_threats": [
+        "poke"
+      ]
+    },
+    {
+      "id": "lancelot",
+      "name_en": "Lancelot",
+      "roles": [
+        "Assassin"
+      ],
+      "name_es": "Lancelot",
+      "primary_threats": [
+        "burst_phys",
+        "phys_skill"
+      ],
+      "secondary_threats": [
+        "movilidad"
+      ]
+    },
+    {
+      "id": "lapu-lapu",
+      "name_en": "Lapu-Lapu",
+      "roles": [
+        "Fighter"
+      ],
+      "name_es": "Lapu-Lapu",
+      "aliases": [
+        "Lapu Lapu"
+      ],
+      "primary_threats": [
+        "phys_skill",
+        "burst_phys"
+      ],
+      "secondary_threats": [
+        "shield",
+        "cc"
+      ]
+    },
+    {
+      "id": "layla",
+      "name_en": "Layla",
+      "roles": [
+        "Marksman"
+      ],
+      "name_es": "Layla",
+      "primary_threats": [
+        "crit",
+        "attack_speed"
+      ],
+      "secondary_threats": []
+    },
+    {
+      "id": "leomord",
+      "name_en": "Leomord",
+      "roles": [
+        "Fighter"
+      ],
+      "name_es": "Leomord",
+      "primary_threats": [
+        "phys_skill",
+        "crit"
+      ],
+      "secondary_threats": [
+        "movilidad"
+      ]
+    },
+    {
+      "id": "lesley",
+      "name_en": "Lesley",
+      "roles": [
+        "Marksman",
+        "Assassin"
+      ],
+      "name_es": "Lesley",
+      "primary_threats": [
+        "crit",
+        "true_damage"
+      ],
+      "secondary_threats": [
+        "burst_phys"
+      ]
+    },
+    {
+      "id": "ling",
+      "name_en": "Ling",
+      "roles": [
+        "Assassin"
+      ],
+      "name_es": "Ling",
+      "primary_threats": [
+        "burst_phys",
+        "crit"
+      ],
+      "secondary_threats": [
+        "movilidad"
+      ]
+    },
+    {
+      "id": "lolita",
+      "name_en": "Lolita",
+      "roles": [
+        "Tank",
+        "Support"
+      ],
+      "name_es": "Lolita",
+      "primary_threats": [
+        "cc",
+        "shield"
+      ],
+      "secondary_threats": [],
+      "build_profile": {
+        "core_items": [
+          "dominance-ice",
+          "fleeting-time"
+        ],
+        "core_items_names": [
+          "Dominance Ice",
+          "Fleeting Time"
+        ],
+        "self_tags": [
+          "initiator",
+          "self_shield",
+          "ulti_reliant"
+        ],
+        "roam_blessing": "conceal"
+      }
+    },
+    {
+      "id": "lukas",
+      "name_en": "Lukas",
+      "roles": [
+        "Fighter"
+      ],
+      "name_es": "Lukas",
+      "primary_threats": [
+        "phys_skill",
+        "heal"
+      ],
+      "secondary_threats": [
+        "burst_phys",
+        "cc"
+      ]
+    },
+    {
+      "id": "lunox",
+      "name_en": "Lunox",
+      "roles": [
+        "Mage"
+      ],
+      "name_es": "Lunox",
+      "primary_threats": [
+        "sustained_magic",
+        "burst_magic"
+      ],
+      "secondary_threats": [
+        "heal"
+      ]
+    },
+    {
+      "id": "luo-yi",
+      "name_en": "Luo Yi",
+      "roles": [
+        "Mage"
+      ],
+      "name_es": "Luo Yi",
+      "aliases": [
+        "Luo Yi"
+      ],
+      "primary_threats": [
+        "burst_magic",
+        "cc"
+      ],
+      "secondary_threats": [
+        "shield"
+      ]
+    },
+    {
+      "id": "lylia",
+      "name_en": "Lylia",
+      "roles": [
+        "Mage"
+      ],
+      "name_es": "Lylia",
+      "primary_threats": [
+        "sustained_magic"
+      ],
+      "secondary_threats": [
+        "poke"
+      ]
+    },
+    {
+      "id": "marcel",
+      "name_en": "Marcel",
+      "roles": [
+        "Support"
+      ],
+      "name_es": "Marcel",
+      "primary_threats": [
+        "cc",
+        "iniciacion"
+      ],
+      "secondary_threats": [
+        "phys_skill"
+      ]
+    },
+    {
+      "id": "martis",
+      "name_en": "Martis",
+      "roles": [
+        "Fighter"
+      ],
+      "name_es": "Martis",
+      "primary_threats": [
+        "phys_skill",
+        "true_damage"
+      ],
+      "secondary_threats": [
+        "cc",
+        "cc_resist"
+      ]
+    },
+    {
+      "id": "masha",
+      "name_en": "Masha",
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "name_es": "Masha",
+      "primary_threats": [
+        "attack_speed",
+        "phys_dps"
+      ],
+      "secondary_threats": [
+        "heal",
+        "burst_phys"
+      ],
+      "build_profile": {
+        "core_items": [
+          "guardian-helmet"
+        ],
+        "core_items_names": [
+          "Guardian Helmet"
+        ],
+        "self_tags": [
+          "hp_scaler",
+          "hybrid_tank"
+        ],
+        "roam_blessing": "encourage"
+      }
+    },
+    {
+      "id": "mathilda",
+      "name_en": "Mathilda",
+      "roles": [
+        "Assassin",
+        "Support"
+      ],
+      "name_es": "Mathilda",
+      "primary_threats": [
+        "shield",
+        "movilidad"
+      ],
+      "secondary_threats": [
+        "burst_magic"
+      ]
+    },
+    {
+      "id": "melissa",
+      "name_en": "Melissa",
+      "roles": [
+        "Marksman"
+      ],
+      "name_es": "Melissa",
+      "primary_threats": [
+        "attack_speed",
+        "phys_dps"
+      ],
+      "secondary_threats": [
+        "shield"
+      ]
+    },
+    {
+      "id": "minotaur",
+      "name_en": "Minotaur",
+      "roles": [
+        "Tank",
+        "Support"
+      ],
+      "name_es": "Minotaur",
+      "primary_threats": [
+        "cc",
+        "heal"
+      ],
+      "secondary_threats": [
+        "iniciacion"
+      ],
+      "build_profile": {
+        "core_items": [
+          "oracle",
+          "dominance-ice"
+        ],
+        "core_items_names": [
+          "Oracle",
+          "Dominance Ice"
+        ],
+        "self_tags": [
+          "self_heal",
+          "initiator",
+          "ulti_reliant"
+        ],
+        "roam_blessing": "favor"
+      }
+    },
+    {
+      "id": "minsitthar",
+      "name_en": "Minsitthar",
+      "roles": [
+        "Fighter"
+      ],
+      "name_es": "Minsitthar",
+      "primary_threats": [
+        "phys_skill",
+        "cc"
+      ],
+      "secondary_threats": [
+        "attack_speed"
+      ]
+    },
+    {
+      "id": "miya",
+      "name_en": "Miya",
+      "roles": [
+        "Marksman"
+      ],
+      "name_es": "Miya",
+      "primary_threats": [
+        "attack_speed",
+        "crit"
+      ],
+      "secondary_threats": []
+    },
+    {
+      "id": "moskov",
+      "name_en": "Moskov",
+      "roles": [
+        "Marksman"
+      ],
+      "name_es": "Moskov",
+      "primary_threats": [
+        "attack_speed",
+        "crit"
+      ],
+      "secondary_threats": [
+        "cc"
+      ]
+    },
+    {
+      "id": "nana",
+      "name_en": "Nana",
+      "roles": [
+        "Mage"
+      ],
+      "name_es": "Nana",
+      "primary_threats": [
+        "burst_magic",
+        "cc"
+      ],
+      "secondary_threats": []
+    },
+    {
+      "id": "natalia",
+      "name_en": "Natalia",
+      "roles": [
+        "Assassin"
+      ],
+      "name_es": "Natalia",
+      "primary_threats": [
+        "burst_phys",
+        "crit"
+      ],
+      "secondary_threats": [
+        "movilidad"
+      ]
+    },
+    {
+      "id": "natan",
+      "name_en": "Natan",
+      "roles": [
+        "Marksman"
+      ],
+      "name_es": "Natan",
+      "primary_threats": [
+        "sustained_magic",
+        "attack_speed"
+      ],
+      "secondary_threats": []
+    },
+    {
+      "id": "nolan",
+      "name_en": "Nolan",
+      "roles": [
+        "Assassin"
+      ],
+      "name_es": "Nolan",
+      "primary_threats": [
+        "burst_phys",
+        "phys_skill"
+      ],
+      "secondary_threats": [
+        "movilidad"
+      ]
+    },
+    {
+      "id": "novaria",
+      "name_en": "Novaria",
+      "roles": [
+        "Mage"
+      ],
+      "name_es": "Novaria",
+      "primary_threats": [
+        "burst_magic",
+        "poke"
+      ],
+      "secondary_threats": []
+    },
+    {
+      "id": "obsidia",
+      "name_en": "Obsidia",
+      "roles": [
+        "Marksman"
+      ],
+      "name_es": "Obsidia",
+      "primary_threats": [
+        "attack_speed",
+        "phys_dps"
+      ],
+      "secondary_threats": [
+        "shield",
+        "cc"
+      ]
+    },
+    {
+      "id": "odette",
+      "name_en": "Odette",
+      "roles": [
+        "Mage"
+      ],
+      "name_es": "Odette",
+      "primary_threats": [
+        "sustained_magic",
+        "burst_magic"
+      ],
+      "secondary_threats": [
+        "shield",
+        "cc"
+      ]
+    },
+    {
+      "id": "paquito",
+      "name_en": "Paquito",
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "name_es": "Paquito",
+      "primary_threats": [
+        "burst_phys",
+        "phys_skill"
+      ],
+      "secondary_threats": [
+        "shield",
+        "cc"
+      ]
+    },
+    {
+      "id": "pharsa",
+      "name_en": "Pharsa",
+      "roles": [
+        "Mage"
+      ],
+      "name_es": "Pharsa",
+      "primary_threats": [
+        "burst_magic",
+        "poke"
+      ],
+      "secondary_threats": [
+        "cc"
+      ]
+    },
+    {
+      "id": "phoveus",
+      "name_en": "Phoveus",
+      "roles": [
+        "Fighter"
+      ],
+      "name_es": "Phoveus",
+      "primary_threats": [
+        "phys_skill",
+        "shield"
+      ],
+      "secondary_threats": [
+        "cc"
+      ]
+    },
+    {
+      "id": "popol-and-kupa",
+      "name_en": "Popol and Kupa",
+      "roles": [
+        "Marksman"
+      ],
+      "name_es": "Popol y Kupa",
+      "aliases": [
+        "Popol y Kupa",
+        "Popol & Kupa"
+      ],
+      "primary_threats": [
+        "phys_skill",
+        "phys_dps"
+      ],
+      "secondary_threats": [
+        "cc",
+        "shield"
+      ]
+    },
+    {
+      "id": "rafaela",
+      "name_en": "Rafaela",
+      "roles": [
+        "Support"
+      ],
+      "name_es": "Rafaela",
+      "primary_threats": [
+        "heal",
+        "movilidad"
+      ],
+      "secondary_threats": [
+        "cc"
+      ]
+    },
+    {
+      "id": "roger",
+      "name_en": "Roger",
+      "roles": [
+        "Fighter",
+        "Marksman"
+      ],
+      "name_es": "Roger",
+      "primary_threats": [
+        "attack_speed",
+        "phys_dps"
+      ],
+      "secondary_threats": [
+        "burst_phys"
+      ]
+    },
+    {
+      "id": "ruby",
+      "name_en": "Ruby",
+      "roles": [
+        "Fighter"
+      ],
+      "name_es": "Ruby",
+      "primary_threats": [
+        "heal",
+        "cc"
+      ],
+      "secondary_threats": [
+        "phys_skill"
+      ]
+    },
+    {
+      "id": "saber",
+      "name_en": "Saber",
+      "roles": [
+        "Assassin"
+      ],
+      "name_es": "Saber",
+      "primary_threats": [
+        "burst_phys",
+        "phys_skill"
+      ],
+      "secondary_threats": [
+        "cc"
+      ]
+    },
+    {
+      "id": "selena",
+      "name_en": "Selena",
+      "roles": [
+        "Mage",
+        "Assassin"
+      ],
+      "name_es": "Selena",
+      "primary_threats": [
+        "burst_magic",
+        "cc"
+      ],
+      "secondary_threats": [
+        "poke"
+      ]
+    },
+    {
+      "id": "silvanna",
+      "name_en": "Silvanna",
+      "roles": [
+        "Fighter"
+      ],
+      "name_es": "Silvanna",
+      "primary_threats": [
+        "sustained_magic",
+        "cc"
+      ],
+      "secondary_threats": [
+        "heal",
+        "shield"
+      ]
+    },
+    {
+      "id": "sora",
+      "name_en": "Sora",
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "name_es": "Sora",
+      "primary_threats": [
+        "phys_skill",
+        "burst_phys"
+      ],
+      "secondary_threats": [
+        "cc_resist",
+        "movilidad"
+      ]
+    },
+    {
+      "id": "sun",
+      "name_en": "Sun",
+      "roles": [
+        "Fighter"
+      ],
+      "name_es": "Sun",
+      "primary_threats": [
+        "attack_speed",
+        "phys_dps"
+      ],
+      "secondary_threats": [
+        "movilidad"
+      ]
+    },
+    {
+      "id": "suyou",
+      "name_en": "Suyou",
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "name_es": "Suyou",
+      "primary_threats": [
+        "phys_skill",
+        "burst_phys"
+      ],
+      "secondary_threats": [
+        "movilidad"
+      ]
+    },
+    {
+      "id": "terizla",
+      "name_en": "Terizla",
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "name_es": "Terizla",
+      "primary_threats": [
+        "phys_skill",
+        "cc"
+      ],
+      "secondary_threats": [
+        "heal"
+      ],
+      "build_profile": {
+        "core_items": [
+          "queens-wings",
+          "dominance-ice"
+        ],
+        "core_items_names": [
+          "Queen's Wings",
+          "Dominance Ice"
+        ],
+        "self_tags": [
+          "self_heal",
+          "initiator"
+        ],
+        "roam_blessing": "encourage"
+      }
+    },
+    {
+      "id": "thamuz",
+      "name_en": "Thamuz",
+      "roles": [
+        "Fighter"
+      ],
+      "name_es": "Thamuz",
+      "primary_threats": [
+        "phys_dps",
+        "heal"
+      ],
+      "secondary_threats": [
+        "attack_speed",
+        "true_damage"
+      ]
+    },
+    {
+      "id": "tigreal",
+      "name_en": "Tigreal",
+      "roles": [
+        "Tank"
+      ],
+      "name_es": "Tigreal",
+      "primary_threats": [
+        "cc",
+        "iniciacion"
+      ],
+      "secondary_threats": [],
+      "build_profile": {
+        "core_items": [
+          "dominance-ice",
+          "fleeting-time"
+        ],
+        "core_items_names": [
+          "Dominance Ice",
+          "Fleeting Time"
+        ],
+        "self_tags": [
+          "initiator",
+          "ulti_reliant"
+        ],
+        "roam_blessing": "conceal"
+      }
+    },
+    {
+      "id": "uranus",
+      "name_en": "Uranus",
+      "roles": [
+        "Tank"
+      ],
+      "name_es": "Uranus",
+      "primary_threats": [
+        "heal",
+        "sustained_magic"
+      ],
+      "secondary_threats": [
+        "shield"
+      ],
+      "build_profile": {
+        "core_items": [
+          "oracle",
+          "guardian-helmet",
+          "thunder-belt"
+        ],
+        "core_items_names": [
+          "Oracle",
+          "Guardian Helmet",
+          "Thunder Belt"
+        ],
+        "self_tags": [
+          "self_heal",
+          "hp_scaler",
+          "basic_weaver"
+        ],
+        "roam_blessing": "encourage"
+      }
+    },
+    {
+      "id": "vale",
+      "name_en": "Vale",
+      "roles": [
+        "Mage"
+      ],
+      "name_es": "Vale",
+      "primary_threats": [
+        "burst_magic",
+        "cc"
+      ],
+      "secondary_threats": []
+    },
+    {
+      "id": "valentina",
+      "name_en": "Valentina",
+      "roles": [
+        "Mage"
+      ],
+      "name_es": "Valentina",
+      "primary_threats": [
+        "burst_magic"
+      ],
+      "secondary_threats": [
+        "cc",
+        "movilidad"
+      ]
+    },
+    {
+      "id": "valir",
+      "name_en": "Valir",
+      "roles": [
+        "Mage"
+      ],
+      "name_es": "Valir",
+      "primary_threats": [
+        "sustained_magic",
+        "cc"
+      ],
+      "secondary_threats": [
+        "poke"
+      ]
+    },
+    {
+      "id": "vexana",
+      "name_en": "Vexana",
+      "roles": [
+        "Mage"
+      ],
+      "name_es": "Vexana",
+      "primary_threats": [
+        "burst_magic",
+        "cc"
+      ],
+      "secondary_threats": []
+    },
+    {
+      "id": "wanwan",
+      "name_en": "Wanwan",
+      "roles": [
+        "Marksman"
+      ],
+      "name_es": "Wanwan",
+      "primary_threats": [
+        "attack_speed",
+        "phys_dps"
+      ],
+      "secondary_threats": [
+        "movilidad",
+        "true_damage"
+      ]
+    },
+    {
+      "id": "x-borg",
+      "name_en": "X.Borg",
+      "roles": [
+        "Fighter"
+      ],
+      "name_es": "X.Borg",
+      "aliases": [
+        "X Borg"
+      ],
+      "primary_threats": [
+        "true_damage",
+        "phys_skill"
+      ],
+      "secondary_threats": [
+        "shield"
+      ]
+    },
+    {
+      "id": "xavier",
+      "name_en": "Xavier",
+      "roles": [
+        "Mage"
+      ],
+      "name_es": "Xavier",
+      "primary_threats": [
+        "burst_magic",
+        "poke"
+      ],
+      "secondary_threats": [
+        "cc"
+      ]
+    },
+    {
+      "id": "yi-sun-shin",
+      "name_en": "Yi Sun-shin",
+      "roles": [
+        "Marksman",
+        "Assassin"
+      ],
+      "name_es": "Yi Sun-shin",
+      "aliases": [
+        "Yi Sun Shin"
+      ],
+      "primary_threats": [
+        "phys_skill",
+        "burst_phys"
+      ],
+      "secondary_threats": [
+        "attack_speed"
+      ]
+    },
+    {
+      "id": "yin",
+      "name_en": "Yin",
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "name_es": "Yin",
+      "primary_threats": [
+        "burst_phys",
+        "phys_skill"
+      ],
+      "secondary_threats": [
+        "cc"
+      ]
+    },
+    {
+      "id": "yu-zhong",
+      "name_en": "Yu Zhong",
+      "roles": [
+        "Fighter"
+      ],
+      "name_es": "Yu Zhong",
+      "primary_threats": [
+        "heal",
+        "phys_skill"
+      ],
+      "secondary_threats": [
+        "cc"
+      ]
+    },
+    {
+      "id": "yve",
+      "name_en": "Yve",
+      "roles": [
+        "Mage"
+      ],
+      "name_es": "Yve",
+      "primary_threats": [
+        "sustained_magic"
+      ],
+      "secondary_threats": [
+        "poke"
+      ]
+    },
+    {
+      "id": "zetian",
+      "name_en": "Zetian",
+      "roles": [
+        "Mage"
+      ],
+      "name_es": "Zetian",
+      "primary_threats": [
+        "sustained_magic"
+      ],
+      "secondary_threats": [
+        "poke"
+      ]
+    },
+    {
+      "id": "zhask",
+      "name_en": "Zhask",
+      "roles": [
+        "Mage"
+      ],
+      "name_es": "Zhask",
+      "primary_threats": [
+        "sustained_magic"
+      ],
+      "secondary_threats": [
+        "cc"
+      ]
+    },
+    {
+      "id": "zhuxin",
+      "name_en": "Zhuxin",
+      "roles": [
+        "Mage"
+      ],
+      "name_es": "Zhuxin",
+      "primary_threats": [
+        "sustained_magic",
+        "cc"
+      ],
+      "secondary_threats": [
+        "poke"
+      ]
+    },
+    {
+      "id": "zilong",
+      "name_en": "Zilong",
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "name_es": "Zilong",
+      "primary_threats": [
+        "attack_speed",
+        "crit"
+      ],
+      "secondary_threats": [
+        "phys_skill",
+        "movilidad"
+      ]
+    }
+  ]
+}

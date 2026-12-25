@@ -1,0 +1,510 @@
+{
+  "meta": {
+    "patch": "2.2.38",
+    "purpose": "Counter items by enemy damage items (physical/magic).",
+    "count": 31
+  },
+  "items": [
+    {
+      "id": "demon-hunter-sword",
+      "name_es": "Espada Cazademonios",
+      "name_en": "Demon Hunter Sword",
+      "category": "physical",
+      "tags": [
+        "hp_percent",
+        "attack_speed",
+        "lifesteal"
+      ],
+      "counters": {
+        "chastise-pauldron": 3,
+        "dominance-ice": 2
+      },
+      "why": "Escala con tu HP actual por cada básico; frena su AS y no apiles solo HP sin armadura.",
+      "note": "Escala con tu HP actual por cada básico; frena su AS y no apiles solo HP sin armadura."
+    },
+    {
+      "id": "golden-staff",
+      "name_es": "Bastón Dorado",
+      "name_en": "Golden Staff",
+      "category": "physical",
+      "tags": [
+        "attack_speed",
+        "on_hit"
+      ],
+      "counters": {
+        "chastise-pauldron": 3,
+        "dominance-ice": 3,
+        "blade-armor": 1
+      },
+      "why": "Convierte crítico en velocidad de ataque y repite efectos on-hit. Blade Armor pierde su pasiva anticrítico, aunque conserva reflejo y armadura plana.",
+      "note": "Convierte crítico en velocidad de ataque y repite efectos on-hit. Blade Armor pierde su pasiva anticrítico, aunque conserva reflejo y armadura plana."
+    },
+    {
+      "id": "corrosion-scythe",
+      "name_es": "Guadaña de Corrosión",
+      "name_en": "Corrosion Scythe",
+      "category": "physical",
+      "tags": [
+        "slow",
+        "attack_speed",
+        "on_hit"
+      ],
+      "counters": {
+        "dominance-ice": 2,
+        "chastise-pauldron": 2,
+        "rapid-boots": 2
+      },
+      "why": "Ralentiza con cada básico y sube su AS; frena la acumulación de cargas y reduce la ralentización con Botas Rápidas.",
+      "note": "Ralentiza con cada básico y sube su AS; frena la acumulación de cargas y reduce la ralentización con Botas Rápidas."
+    },
+    {
+      "id": "berserkers-fury",
+      "name_es": "Furia del Berserker",
+      "name_en": "Berserker's Fury",
+      "category": "physical",
+      "tags": [
+        "crit",
+        "burst_phys"
+      ],
+      "counters": {
+        "blade-armor": 3
+      },
+      "why": "Sube fuertemente el daño crítico; Blade Armor reduce el % de daño crítico y refleja daño físico.",
+      "note": "Sube fuertemente el daño crítico; Blade Armor reduce el % de daño crítico y refleja daño físico."
+    },
+    {
+      "id": "haass-claws",
+      "name_es": "Garras de Haas",
+      "name_en": "Haas's Claws",
+      "category": "physical",
+      "tags": [
+        "crit",
+        "lifesteal",
+        "attack_speed"
+      ],
+      "counters": {
+        "dominance-ice": 3,
+        "blade-armor": 3
+      },
+      "why": "Crítico alto + robo de vida continuo; Dominance Ice corta el robo de vida (Lifebane) y Blade Armor mitiga críticos.",
+      "note": "Crítico alto + robo de vida continuo; Dominance Ice corta el robo de vida (Lifebane) y Blade Armor mitiga críticos."
+    },
+    {
+      "id": "windtalker",
+      "name_es": "Hablador del Viento",
+      "name_en": "Windtalker",
+      "category": "physical",
+      "tags": [
+        "crit",
+        "attack_speed",
+        "mixed_aoe"
+      ],
+      "counters": {
+        "blade-armor": 2,
+        "dominance-ice": 2
+      },
+      "why": "Su daño principal sale de básicos críticos y AS; el área mágica es secundaria.",
+      "note": "Su daño principal sale de básicos críticos y AS; el área mágica es secundaria."
+    },
+    {
+      "id": "great-dragon-spear",
+      "name_es": "Gran Lanza del Dragón",
+      "name_en": "Great Dragon Spear",
+      "category": "physical",
+      "tags": [
+        "crit",
+        "cdr",
+        "mobility"
+      ],
+      "counters": {
+        "blade-armor": 2
+      },
+      "why": "Mitiga sus críticos y usa CC directo para cortar su impulso de velocidad tras lanzar definitiva.",
+      "note": "Mitiga sus críticos y usa CC directo para cortar su impulso de velocidad tras lanzar definitiva."
+    },
+    {
+      "id": "malefic-roar",
+      "name_es": "Rugido Maléfico",
+      "name_en": "Malefic Roar",
+      "category": "physical",
+      "tags": [
+        "percent_pen_phys"
+      ],
+      "counters": {
+        "guardian-helmet": 3,
+        "queens-wings": 2,
+        "immortality": 2
+      },
+      "why": "Penetración física porcentual: apilar solo armadura pierde rendimiento; combina HP máximo/reducción de daño con 1 pieza defensiva clave.",
+      "note": "Penetración física porcentual: apilar solo armadura pierde rendimiento; combina HP máximo/reducción de daño con 1 pieza defensiva clave."
+    },
+    {
+      "id": "malefic-gun",
+      "name_es": "Pistola Maléfica",
+      "name_en": "Malefic Gun",
+      "category": "physical",
+      "tags": [
+        "percent_pen_phys",
+        "range",
+        "mobility"
+      ],
+      "counters": {
+        "guardian-helmet": 3,
+        "queens-wings": 2
+      },
+      "why": "Penetra armadura % y extiende alcance; prioriza HP máximo y cierra distancia rápido (Ocultamiento/CC).",
+      "note": "Penetra armadura % y extiende alcance; prioriza HP máximo y cierra distancia rápido (Ocultamiento/CC)."
+    },
+    {
+      "id": "blade-of-the-heptaseas",
+      "name_es": "Espada de los Siete Mares",
+      "name_en": "Blade of the Heptaseas",
+      "category": "physical",
+      "tags": [
+        "flat_pen_phys",
+        "ambush",
+        "burst_phys"
+      ],
+      "counters": {
+        "antique-cuirass": 2
+      },
+      "why": "La pasiva entra en un básico (Antique Cuirass no frena ese primer golpe), pero sí reduce el resto del combo de habilidades. Pókealo para reiniciar su emboscada.",
+      "note": "La pasiva entra en un básico (Antique Cuirass no frena ese primer golpe), pero sí reduce el resto del combo de habilidades. Pókealo para reiniciar su emboscada."
+    },
+    {
+      "id": "hunter-strike",
+      "name_es": "Golpe de Cazador",
+      "name_en": "Hunter Strike",
+      "category": "physical",
+      "tags": [
+        "flat_pen_phys",
+        "burst_phys",
+        "mobility"
+      ],
+      "counters": {
+        "antique-cuirass": 3
+      },
+      "why": "Se activa tras encadenar golpes de combo; Antique Cuirass baja su ataque físico durante la secuencia.",
+      "note": "Se activa tras encadenar golpes de combo; Antique Cuirass baja su ataque físico durante la secuencia."
+    },
+    {
+      "id": "blade-of-despair",
+      "name_es": "Filo Desesperante",
+      "name_en": "Blade of Despair",
+      "category": "physical",
+      "tags": [
+        "high_atk",
+        "execute_bonus"
+      ],
+      "counters": {
+        "antique-cuirass": 2,
+        "blade-armor": 2
+      },
+      "why": "Daño físico plano alto con bono bajo 50% HP; elige Antique si es de habilidades o Blade Armor si es de críticos.",
+      "note": "Daño físico plano alto con bono bajo 50% HP; elige Antique si es de habilidades o Blade Armor si es de críticos."
+    },
+    {
+      "id": "endless-battle",
+      "name_es": "Batalla Sin Fin",
+      "name_en": "Endless Battle",
+      "category": "physical",
+      "tags": [
+        "true_damage",
+        "lifesteal",
+        "hybrid"
+      ],
+      "counters": {
+        "guardian-helmet": 3,
+        "dominance-ice": 1
+      },
+      "why": "Daño verdadero tras habilidad (ignora armadura); responde con HP máximo y anti-heal si depende de su sustento.",
+      "note": "Daño verdadero tras habilidad (ignora armadura); responde con HP máximo y anti-heal si depende de su sustento."
+    },
+    {
+      "id": "sky-piercer",
+      "name_es": "Perforacielos",
+      "name_en": "Sky Piercer",
+      "category": "physical",
+      "tags": [
+        "execute",
+        "tactical"
+      ],
+      "counters": {
+        "immortality": 2,
+        "winter-crown": 2
+      },
+      "tactical_only": true,
+      "why": "Ejecuta al bajar de cierto % HP; la armadura no sirve en el umbral. Necesitas revivir, invulnerabilidad o evitar pelear con poca vida.",
+      "note": "Ejecuta al bajar de cierto % HP; la armadura no sirve en el umbral. Necesitas revivir, invulnerabilidad o evitar pelear con poca vida."
+    },
+    {
+      "id": "war-axe",
+      "name_es": "Hacha de Guerra",
+      "name_en": "War Axe",
+      "category": "physical",
+      "tags": [
+        "sustained_phys",
+        "spell_vamp",
+        "true_damage"
+      ],
+      "counters": {
+        "dominance-ice": 3,
+        "antique-cuirass": 2
+      },
+      "why": "Acumula ataque, vampirismo y daño verdadero al máximo de cargas; corta curación y reduce sus habilidades antes de que cargue.",
+      "note": "Acumula ataque, vampirismo y daño verdadero al máximo de cargas; corta curación y reduce sus habilidades antes de que cargue."
+    },
+    {
+      "id": "sea-halberd",
+      "name_es": "Alabarda Marina",
+      "name_en": "Sea Halberd",
+      "category": "physical",
+      "tags": [
+        "anti_heal",
+        "bonus_hp_punish"
+      ],
+      "counters": {
+        "oracle": 2,
+        "antique-cuirass": 2,
+        "dominance-ice": 1
+      },
+      "why": "Corta curaciones/escudos y pega extra por diferencia de HP adicional (no HP total); equilibra armadura y usa Oráculo solo si te curas/escudas.",
+      "note": "Corta curaciones/escudos y pega extra por diferencia de HP adicional (no HP total); equilibra armadura y usa Oráculo solo si te curas/escudas."
+    },
+    {
+      "id": "wind-of-nature",
+      "name_es": "Viento de la Naturaleza",
+      "name_en": "Wind of Nature",
+      "category": "physical",
+      "tags": [
+        "active_immune_phys",
+        "tactical"
+      ],
+      "counters": {},
+      "tactical_only": true,
+      "why": "Inmunidad temporal a daño físico. Fuerza la activa con amague/CC antes de gastar tu definitiva; el daño mágico sí la atraviesa.",
+      "note": "Inmunidad temporal a daño físico. Fuerza la activa con amague/CC antes de gastar tu definitiva; el daño mágico sí la atraviesa."
+    },
+    {
+      "id": "rose-gold-meteor",
+      "name_es": "Meteoro de Oro Rosa",
+      "name_en": "Rose Gold Meteor",
+      "category": "physical",
+      "tags": [
+        "shield",
+        "lifesteal",
+        "defensive_atk"
+      ],
+      "counters": {
+        "dominance-ice": 2
+      },
+      "why": "Lifebane de Dominance Ice reduce el escudo protector que genera al bajar de vida.",
+      "note": "Lifebane de Dominance Ice reduce el escudo protector que genera al bajar de vida."
+    },
+    {
+      "id": "holy-crystal",
+      "name_es": "Cristal Sagrado",
+      "name_en": "Holy Crystal",
+      "category": "magic",
+      "tags": [
+        "burst_magic",
+        "high_magic"
+      ],
+      "counters": {
+        "athenas-shield": 3
+      },
+      "why": "Dispara el poder mágico total para combos de un solo golpe; Athena reduce en % todo el burst entrante.",
+      "note": "Dispara el poder mágico total para combos de un solo golpe; Athena reduce en % todo el burst entrante."
+    },
+    {
+      "id": "lightning-truncheon",
+      "name_es": "Porrazo Relampagueante",
+      "name_en": "Lightning Truncheon",
+      "category": "magic",
+      "tags": [
+        "burst_magic",
+        "aoe"
+      ],
+      "counters": {
+        "athenas-shield": 3
+      },
+      "why": "Descarga mágica puntual en área; Athena absorbe justo ese pico de daño.",
+      "note": "Descarga mágica puntual en área; Athena absorbe justo ese pico de daño."
+    },
+    {
+      "id": "glowing-wand",
+      "name_es": "Varita Resplandeciente",
+      "name_en": "Glowing Wand",
+      "category": "magic",
+      "tags": [
+        "sustained_magic",
+        "burn",
+        "anti_heal"
+      ],
+      "counters": {
+        "radiant-armor": 3,
+        "oracle": 1
+      },
+      "why": "Quemadura por múltiples ticks y anti-curación; Radiant acumula reducción en daño continuo (Oráculo solo si tienes curación/escudo propio).",
+      "note": "Quemadura por múltiples ticks y anti-curación; Radiant acumula reducción en daño continuo (Oráculo solo si tienes curación/escudo propio)."
+    },
+    {
+      "id": "ice-queen-wand",
+      "name_es": "Varita de la Reina de Hielo",
+      "name_en": "Ice Queen Wand",
+      "category": "magic",
+      "tags": [
+        "sustained_magic",
+        "slow"
+      ],
+      "counters": {
+        "radiant-armor": 3,
+        "tough-boots": 2
+      },
+      "why": "Daño mágico continuo con ralentización acumulable; Radiant mitiga el daño repetido y Tough Boots reduce el control.",
+      "note": "Daño mágico continuo con ralentización acumulable; Radiant mitiga el daño repetido y Tough Boots reduce el control."
+    },
+    {
+      "id": "wishing-lantern",
+      "name_es": "Linterna de los Deseos",
+      "name_en": "Wishing Lantern",
+      "category": "magic",
+      "tags": [
+        "sustained_magic",
+        "current_hp_percent"
+      ],
+      "counters": {
+        "radiant-armor": 3,
+        "queens-wings": 1
+      },
+      "why": "Convierte daño mágico en mariposas basadas en tu **HP actual** (no máximo); Radiant amortigua la cadena de impactos mágicos mejor que apilar vida pura.",
+      "note": "Convierte daño mágico en mariposas basadas en tu **HP actual** (no máximo); Radiant amortigua la cadena de impactos mágicos mejor que apilar vida pura."
+    },
+    {
+      "id": "divine-glaive",
+      "name_es": "Guja Divina",
+      "name_en": "Divine Glaive",
+      "category": "magic",
+      "tags": [
+        "percent_pen_magic"
+      ],
+      "counters": {
+        "guardian-helmet": 3,
+        "athenas-shield": 2,
+        "radiant-armor": 2
+      },
+      "why": "Penetración mágica porcentual: no deja inútil la MR, pero baja el valor de apilarla en exceso; combina HP máximo con la pasiva % de Athena (burst) o Radiant (continuo).",
+      "note": "Penetración mágica porcentual: no deja inútil la MR, pero baja el valor de apilarla en exceso; combina HP máximo con la pasiva % de Athena (burst) o Radiant (continuo)."
+    },
+    {
+      "id": "genius-wand",
+      "name_es": "Varita de Genio",
+      "name_en": "Genius Wand",
+      "category": "magic",
+      "tags": [
+        "flat_pen_magic",
+        "sustained_magic"
+      ],
+      "counters": {
+        "radiant-armor": 3
+      },
+      "why": "Baja tu resistencia mágica con cada golpe repetido; Radiant compensa acumulando reducción por tick.",
+      "note": "Baja tu resistencia mágica con cada golpe repetido; Radiant compensa acumulando reducción por tick."
+    },
+    {
+      "id": "starlium-scythe",
+      "name_es": "Cosechadora de Estrellas",
+      "name_en": "Starlium Scythe",
+      "category": "magic",
+      "tags": [
+        "true_damage",
+        "hybrid"
+      ],
+      "counters": {
+        "guardian-helmet": 3
+      },
+      "why": "Daño verdadero escalado con poder mágico tras usar habilidad; responde con HP máximo.",
+      "note": "Daño verdadero escalado con poder mágico tras usar habilidad; responde con HP máximo."
+    },
+    {
+      "id": "concentrated-energy",
+      "name_es": "Energía Concentrada",
+      "name_en": "Concentrated Energy",
+      "category": "magic",
+      "tags": [
+        "spell_vamp",
+        "sustained_magic"
+      ],
+      "counters": {
+        "dominance-ice": 3,
+        "radiant-armor": 2
+      },
+      "why": "Vampirismo de hechizo y daño en peleas largas; Dominance Ice corta el robo mágico y Radiant frena el daño sostenido.",
+      "note": "Vampirismo de hechizo y daño en peleas largas; Dominance Ice corta el robo mágico y Radiant frena el daño sostenido."
+    },
+    {
+      "id": "feather-of-heaven",
+      "name_es": "Pluma del Paraíso",
+      "name_en": "Feather of Heaven",
+      "category": "magic",
+      "tags": [
+        "attack_speed",
+        "sustained_magic",
+        "on_hit"
+      ],
+      "counters": {
+        "radiant-armor": 3,
+        "dominance-ice": 2
+      },
+      "why": "Convierte básicos rápidos en daño mágico repetido; Radiant reduce cada impacto y Dominance Ice frena su AS.",
+      "note": "Convierte básicos rápidos en daño mágico repetido; Radiant reduce cada impacto y Dominance Ice frena su AS."
+    },
+    {
+      "id": "clock-of-destiny",
+      "name_es": "Reloj del Destino",
+      "name_en": "Clock of Destiny",
+      "category": "magic",
+      "tags": [
+        "scaling_magic",
+        "bruiser_magic"
+      ],
+      "counters": {
+        "radiant-armor": 2,
+        "athenas-shield": 2
+      },
+      "why": "Escala en peleas medias/largas; elige Radiant para desgaste continuo o Athena si el portador es de burst.",
+      "note": "Escala en peleas medias/largas; elige Radiant para desgaste continuo o Athena si el portador es de burst."
+    },
+    {
+      "id": "blood-wings",
+      "name_es": "Alas de Sangre",
+      "name_en": "Blood Wings",
+      "category": "magic",
+      "tags": [
+        "shield",
+        "high_magic",
+        "mobility"
+      ],
+      "counters": {
+        "athenas-shield": 3,
+        "dominance-ice": 2
+      },
+      "why": "Mucho poder mágico + escudo periódico; Athena frena su ráfaga y Dominance Ice (Lifebane) recorta ese escudo.",
+      "note": "Mucho poder mágico + escudo periódico; Athena frena su ráfaga y Dominance Ice (Lifebane) recorta ese escudo."
+    },
+    {
+      "id": "winter-crown",
+      "name_es": "Corona de Invierno",
+      "name_en": "Winter Crown",
+      "category": "magic",
+      "tags": [
+        "active_immune",
+        "tactical"
+      ],
+      "counters": {},
+      "tactical_only": true,
+      "why": "Invulnerabilidad temporal inmóvil. Fuerza la activa antes de gastar definitiva o prepara CC para cuando termine.",
+      "note": "Invulnerabilidad temporal inmóvil. Fuerza la activa antes de gastar definitiva o prepara CC para cuando termine."
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1018">
+  <title>Counter Build · MLBB (Tanque / Soporte)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-mode="tank">
+  <main class="app">
+    <header class="head">
+      <div class="head-row">
+        <div class="head-brand">
+          <h1>Counter Build</h1>
+          <span class="badge">MLBB</span>
+        </div>
+        <div class="segment head-segment" role="radiogroup" aria-label="Modo">
+          <button type="button" class="seg-btn active" id="modeTank" role="radio" aria-checked="true" data-mode="tank">🛡️ Tanque</button>
+          <button type="button" class="seg-btn" id="modeSupport" role="radio" aria-checked="false" data-mode="support">✨ Soporte</button>
+        </div>
+      </div>
+      <p class="sub">Tanques y Soportes (Roam) contra el equipo rival</p>
+      <p class="data-line" id="dataLine" aria-live="polite">Cargando catálogo…</p>
+    </header>
+
+    <nav class="view-tabs" role="tablist" aria-label="Vista">
+      <button type="button" class="view-tab active" id="tabHeroes" role="tab" aria-selected="true" aria-controls="viewHeroes">Por Héroes</button>
+      <button type="button" class="view-tab" id="tabItemCounters" role="tab" aria-selected="false" aria-controls="viewItemCounters">Counter a Ítems</button>
+    </nav>
+
+    <section id="viewHeroes" class="view-panel" role="tabpanel" aria-labelledby="tabHeroes">
+    <div class="layout">
+      <div class="col-left">
+        <section class="card" aria-label="Tu héroe">
+          <div class="section-row">
+            <div class="section-title">Tu héroe <span class="muted">(opcional)</span></div>
+            <button type="button" class="btn btn-ghost small" id="clearMyHeroBtn" hidden>Quitar</button>
+          </div>
+          <div class="search-wrap">
+            <label class="sr-only" for="myHeroSearch">Buscar tu héroe (español o inglés)</label>
+            <input id="myHeroSearch" type="search" autocomplete="off" spellcheck="false"
+                   placeholder="Buscar tu héroe (ES o EN)…" aria-expanded="false" aria-controls="mySuggestions">
+            <ul id="mySuggestions" class="suggestions" role="listbox" hidden></ul>
+          </div>
+          <div id="myHeroCard" class="my-hero-card" hidden></div>
+        </section>
+
+        <section class="card" aria-label="Héroes enemigos">
+          <div class="section-row">
+            <div class="section-title">Equipo enemigo <span class="muted" id="slotCount">0/5</span></div>
+          </div>
+          <div class="search-wrap">
+            <label class="sr-only" for="heroSearch">Buscar héroe enemigo (español o inglés)</label>
+            <input id="heroSearch" type="search" autocomplete="off" spellcheck="false"
+                   placeholder="Buscar héroe (ES o EN)…" aria-expanded="false" aria-controls="suggestions">
+            <ul id="suggestions" class="suggestions" role="listbox" hidden></ul>
+          </div>
+          <div id="slots" class="slots" aria-label="5 slots de héroes enemigos"></div>
+        </section>
+      </div>
+
+      <div class="col-right">
+        <section class="card" aria-label="Amenazas principales">
+          <div class="section-title">Amenazas del rival</div>
+          <div id="threats" class="threats"></div>
+        </section>
+
+        <section class="card build-card" aria-label="Build recomendada">
+          <div class="build-head">
+            <div>
+              <div class="section-title">Build recomendada</div>
+              <div class="muted small" id="buildSub">Botas (bendición Roam integrada) + 5 ítems · 6 slots · orden de compra</div>
+            </div>
+            <div class="gold" id="totalGold">0 <span>oro</span></div>
+          </div>
+          <div id="hybridNote" class="hybrid-note" hidden></div>
+          <ol id="buildList" class="build-list"></ol>
+          <div class="alt-block" id="altBlock" hidden>
+            <div class="section-title small-title">Opciones extra para el 6.º slot</div>
+            <div id="alternatives" class="alternatives"></div>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Favoritas">
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="saveBtn">★ Guardar build</button>
+            <button type="button" class="btn" id="clearBtn">Limpiar selección</button>
+          </div>
+          <div class="fav-head">
+            <div class="section-title small-title">Builds favoritas</div>
+            <span class="muted small" id="favCount">0 guardadas</span>
+          </div>
+          <div id="favorites" class="favorites"></div>
+        </section>
+      </div>
+    </div>
+    </section>
+
+    <section id="viewItemCounters" class="view-panel" role="tabpanel" aria-labelledby="tabItemCounters" hidden>
+      <div class="ic-layout">
+        <section class="card" aria-label="Ítems de daño físico">
+          <div class="section-row">
+            <div class="section-title">Daño Físico <span class="muted">(selecciona sin límite)</span></div>
+            <span class="muted small" id="icPhysCount">0 seleccionados</span>
+          </div>
+          <div id="icPhysicalGrid" class="ic-grid ic-grid-phys" aria-label="Ítems físicos"></div>
+        </section>
+
+        <section class="card" aria-label="Ítems de daño mágico">
+          <div class="section-row">
+            <div class="section-title">Daño Mágico <span class="muted">(selecciona sin límite)</span></div>
+            <span class="muted small" id="icMagicCount">0 seleccionados</span>
+          </div>
+          <div id="icMagicGrid" class="ic-grid ic-grid-magic" aria-label="Ítems mágicos"></div>
+        </section>
+
+        <section class="card build-card" aria-label="Build counter automática">
+          <div class="build-head">
+            <div>
+              <div class="section-title">Tu Build Counter</div>
+              <div class="muted small" id="icBuildSub">Selecciona ítems enemigos para ver counters automáticos</div>
+            </div>
+            <div class="ic-head-actions">
+              <span class="muted small" id="icSelectedCount">0 seleccionados</span>
+              <button type="button" class="btn btn-ghost small" id="icClearBtn">Limpiar</button>
+            </div>
+          </div>
+          <div id="icBuildList" class="ic-build-list"></div>
+          <div id="icTactical" class="ic-tactical" hidden>
+            <div class="section-title small-title">Avisos tácticos</div>
+            <div id="icTacticalList" class="ic-tactical-list"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <footer class="foot">Datos: mlbbhub.com · Patch 2.2.38 · sin dependencias externas</footer>
+  </main>
+
+  <div id="picker" class="picker" hidden>
+    <div class="picker-backdrop" id="pickerBackdrop"></div>
+    <div class="picker-sheet" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+      <div class="picker-head">
+        <div class="section-title" id="pickerTitle">Cambiar ítem</div>
+        <button type="button" class="picker-close" id="pickerClose" aria-label="Cerrar">✕</button>
+      </div>
+      <div id="pickerGroups" class="picker-groups"></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1802 @@
+{
+  "meta": {
+    "lastUpdated": "2026-12-23",
+    "patch": "2.2.38",
+    "source": "https://mlbbhub.com/md/items",
+    "catalogGenerated": "2026-12-16T12:47:47.453Z",
+    "count": 104,
+    "classification": "Los 14 ítems completos de Defensa (full_defense) usan stat_tags (qué otorga), counters (qué amenaza contrarresta) y exclude_as_counter (etiquetas prohibidas para selección o justificación); self_synergy marca efectos propios, no counters. El campo synergies solo recoge 4 parejas mecánicas reales (efecto que multiplica o escala directamente a otro); los demás ítems de Defensa lo tienen vacío. Las 7 Botas completas (full_boots, 720 oro) usan stat_tags, counters, exclude_as_counter y synergies; la bendición Favor sinergia con Frasco del Oasis solo en modo Soporte. Las 7 Botas completas (full_boots, 720 oro) usan stat_tags, counters, exclude_as_counter y synergies; la bendición Favor sinergia con Frasco del Oasis solo en modo Soporte."
+  },
+  "items": [
+    {
+      "id": "allow-throw",
+      "name_es": "Lanzar Permitido",
+      "name_en": "Allow Throw",
+      "category": "Movement",
+      "tier": 1,
+      "cost": 0,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Ninguna",
+      "passive_short": "Solo con Jawhead aliado: permite que te lance."
+    },
+    {
+      "id": "antique-cuirass",
+      "name_es": "Coraza Antigua",
+      "name_en": "Antique Cuirass",
+      "category": "Defense",
+      "tier": 3,
+      "cost": 2170,
+      "role_fit": "tank",
+      "situational": false,
+      "counters": [
+        "phys_skill",
+        "burst_phys"
+      ],
+      "stats": "HP +920, Regen. HP +4, DEF Física +40",
+      "passive_short": "Deter: al recibir una habilidad reduce el daño físico del atacante un 8% hasta 3 veces.",
+      "stat_tags": [
+        "def_fisica",
+        "hp_regen"
+      ],
+      "exclude_as_counter": [
+        "burst_magic",
+        "sustained_magic"
+      ],
+      "full_defense": true,
+      "synergies": []
+    },
+    {
+      "id": "arcane-boots",
+      "name_es": "Botas Arcanas",
+      "name_en": "Arcane Boots",
+      "category": "Movement",
+      "tier": 3,
+      "cost": 720,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Poder Mágico +15, Flat Pen. Mágica +10, Vel. Movimiento +40",
+      "passive_short": "+15 Poder Mágico, +10 Penetración Mágica plana y +40 Vel. Movimiento.",
+      "stat_tags": [
+        "penetracion_magica",
+        "movilidad"
+      ],
+      "exclude_as_counter": [
+        "cc",
+        "phys_skill",
+        "burst_phys",
+        "attack_speed"
+      ],
+      "synergies": [],
+      "full_boots": true
+    },
+    {
+      "id": "ares-belt",
+      "name_es": "Cinturón de Ares",
+      "name_en": "Ares Belt",
+      "category": "Defense",
+      "tier": 2,
+      "cost": 700,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "HP +600",
+      "passive_short": "Componente: +600 HP."
+    },
+    {
+      "id": "athenas-shield",
+      "name_es": "Escudo de Atenea",
+      "name_en": "Athena's Shield",
+      "category": "Defense",
+      "tier": 3,
+      "cost": 2150,
+      "role_fit": "tank",
+      "situational": false,
+      "counters": [
+        "burst_magic"
+      ],
+      "stats": "HP +900, Regen. HP +2, DEF Mágica +48",
+      "passive_short": "Shield: reduce un 25% el daño mágico recibido por 3s; se recupera tras 5s fuera de combate.",
+      "stat_tags": [
+        "def_magica",
+        "hp_regen"
+      ],
+      "exclude_as_counter": [
+        "sustained_magic"
+      ],
+      "full_defense": true,
+      "synergies": []
+    },
+    {
+      "id": "azure-blade",
+      "name_es": "Hoja Azul",
+      "name_en": "Azure Blade",
+      "category": "Magic",
+      "tier": 2,
+      "cost": 600,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "true_damage"
+      ],
+      "stats": "Regen. Maná +5 cada 5s, Red. Enfriamiento +5%",
+      "passive_short": "Tras una habilidad, el próximo básico hace 50 de Daño Verdadero extra."
+    },
+    {
+      "id": "berserkers-fury",
+      "name_es": "Furia de Berserker",
+      "name_en": "Berserker's Fury",
+      "category": "Attack",
+      "tier": 3,
+      "cost": 2390,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "crit"
+      ],
+      "stats": "Ataque Físico +60, Prob. Crítico +25%, atributo único: 30% Daño Crítico",
+      "passive_short": "Los críticos infligen Daño Verdadero extra igual al 12% del daño previo."
+    },
+    {
+      "id": "black-ice-shield",
+      "name_es": "Escudo de Hielo Negro",
+      "name_en": "Black Ice Shield",
+      "category": "Defense",
+      "tier": 2,
+      "cost": 780,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "high_hp"
+      ],
+      "stats": "DEF Física +20, DEF Mágica +20",
+      "passive_short": "Fortress Shield: +4 DEF Física y Mágica por enemigo cercano hasta +20."
+    },
+    {
+      "id": "blade-armor",
+      "name_es": "Armadura de Cuchillas",
+      "name_en": "Blade Armor",
+      "category": "Defense",
+      "tier": 3,
+      "cost": 1910,
+      "role_fit": "tank",
+      "situational": false,
+      "counters": [
+        "crit",
+        "attack_speed"
+      ],
+      "stats": "DEF Física +80, atributo único: 20% Daño Crítico Reduction",
+      "passive_short": "Devuelve daño físico y ralentiza al atacante al recibir básicos; -20% Daño Crítico recibido.",
+      "stat_tags": [
+        "def_fisica"
+      ],
+      "exclude_as_counter": [
+        "phys_skill",
+        "burst_magic",
+        "sustained_magic"
+      ],
+      "full_defense": true,
+      "synergies": []
+    },
+    {
+      "id": "blade-of-despair",
+      "name_es": "Hoja de la Desesperación",
+      "name_en": "Blade of Despair",
+      "category": "Attack",
+      "tier": 3,
+      "cost": 3010,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "burst_phys"
+      ],
+      "stats": "Ataque Físico +160, Vel. Movimiento +5%",
+      "passive_short": "+25% Ataque Físico al dañar enemigos por debajo del 50% de HP."
+    },
+    {
+      "id": "blade-of-the-heptaseas",
+      "name_es": "Hoja de los Siete Mares",
+      "name_en": "Blade of the Heptaseas",
+      "category": "Attack",
+      "tier": 3,
+      "cost": 1950,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "burst_phys",
+        "cc"
+      ],
+      "stats": "Ataque Físico +70, HP +250, atributo único: 15 Pen. Física",
+      "passive_short": "Tras 5s sin combate, el siguiente básico hace daño extra y ralentiza 40%."
+    },
+    {
+      "id": "blood-wings",
+      "name_es": "Alas de Sangre",
+      "name_en": "Blood Wings",
+      "category": "Magic",
+      "tier": 3,
+      "cost": 2100,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "shield",
+        "burst_magic"
+      ],
+      "stats": "Poder Mágico +90",
+      "passive_short": "Escudo de 800 +100% Poder Mágico que se regenera tras 20s."
+    },
+    {
+      "id": "bloody-retribution",
+      "name_es": "Retribución Sangrienta",
+      "name_en": "Bloody Retribution",
+      "category": "Jungling",
+      "tier": 1,
+      "cost": 0,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "heal"
+      ],
+      "stats": "Ninguna",
+      "passive_short": "Hunter da Daño Verdadero a súbditos; roba HP a un héroe con la activa (CD 35s)."
+    },
+    {
+      "id": "book-of-sages",
+      "name_es": "Libro de los Sabios",
+      "name_en": "Book of Sages",
+      "category": "Magic",
+      "tier": 1,
+      "cost": 450,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Poder Mágico +8, Red. Enfriamiento +5%",
+      "passive_short": "Componente: +8 Poder Mágico y +5% Red. Enfriamiento."
+    },
+    {
+      "id": "boots",
+      "name_es": "Botas",
+      "name_en": "Boots",
+      "category": "Movement",
+      "tier": 1,
+      "cost": 250,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Vel. Movimiento +20",
+      "passive_short": "Componente: +20 Vel. Movimiento."
+    },
+    {
+      "id": "broken-heart",
+      "name_es": "Corazón Roto",
+      "name_en": "Broken Heart",
+      "category": "Movement",
+      "tier": 1,
+      "cost": 0,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Ninguna",
+      "passive_short": "Solo Carmilla con Cecilion aliado: inmune a Moonlit Waltz."
+    },
+    {
+      "id": "brute-force-breastplate",
+      "name_es": "Coraza de Fuerza Bruta",
+      "name_en": "Brute Force Breastplate",
+      "category": "Defense",
+      "tier": 3,
+      "cost": 2070,
+      "role_fit": "tank",
+      "situational": false,
+      "counters": [
+        "cc_resist",
+        "movilidad",
+        "pelea_larga"
+      ],
+      "stats": "HP +800, DEF Física +20, Red. Enfriamiento +10%",
+      "passive_short": "Al dañar apila hasta 6 veces +Ataque y +Vel. Mov.; al tope reduce duración de CC un 25%.",
+      "stat_tags": [
+        "def_fisica",
+        "def_hibrida",
+        "cdr_utilidad"
+      ],
+      "exclude_as_counter": [
+        "burst_magic"
+      ],
+      "full_defense": true,
+      "synergies": []
+    },
+    {
+      "id": "chastise-pauldron",
+      "name_es": "Hombrera de Castigo",
+      "name_en": "Chastise Pauldron",
+      "category": "Defense",
+      "tier": 3,
+      "cost": 2100,
+      "role_fit": "tank",
+      "situational": false,
+      "counters": [
+        "attack_speed",
+        "phys_dps"
+      ],
+      "stats": "HP +900, DEF Física +40",
+      "passive_short": "Reduce la Vel. Ataque del atacante al 80% por 2s; bajo 30% HP recupera 20% de HP (CD 60s).",
+      "stat_tags": [
+        "def_fisica",
+        "hp_regen"
+      ],
+      "exclude_as_counter": [
+        "burst_magic",
+        "sustained_magic",
+        "heal"
+      ],
+      "full_defense": true,
+      "synergies": []
+    },
+    {
+      "id": "clock-of-destiny",
+      "name_es": "Reloj del Destino",
+      "name_en": "Clock of Destiny",
+      "category": "Magic",
+      "tier": 3,
+      "cost": 2030,
+      "role_fit": "support",
+      "situational": false,
+      "counters": [
+        "sustained_magic",
+        "burst_magic"
+      ],
+      "stats": "Poder Mágico +45, HP +400, Maná +400, Red. Enfriamiento +10%",
+      "passive_short": "Apila hasta 6 veces DEF Híbrida al hacer daño mágico; cura 15% bajo 50% HP."
+    },
+    {
+      "id": "conceal",
+      "name_es": "Ocultamiento",
+      "name_en": "Conceal",
+      "category": "Roaming",
+      "tier": 1,
+      "cost": 0,
+      "role_fit": "support",
+      "situational": false,
+      "counters": [],
+      "stats": "Ninguna",
+      "passive_short": "Activa: oculta a ti y aliados 5s (+40% Vel. Mov.); +30% oro/EXP (Thriving, 1000 oro)."
+    },
+    {
+      "id": "concentrated-energy",
+      "name_es": "Energía Concentrada",
+      "name_en": "Concentrated Energy",
+      "category": "Magic",
+      "tier": 3,
+      "cost": 2020,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "heal"
+      ],
+      "stats": "Poder Mágico +75, HP +400, atributo único: 20% Hybrid Robo de Vida",
+      "passive_short": "Apila Poder Mágico y da +12% daño mágico al llegar a tope; 20% Vampirismo Híbrido."
+    },
+    {
+      "id": "corrosion-scythe",
+      "name_es": "Guadaña de Corrosión",
+      "name_en": "Corrosion Scythe",
+      "category": "Attack",
+      "tier": 3,
+      "cost": 2050,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "attack_speed",
+        "cc"
+      ],
+      "stats": "Ataque Físico +30, Vel. Ataque +30%, Vel. Movimiento +5%",
+      "passive_short": "Básicos ralentizan hasta 5 veces y otorgan velocidad de ataque."
+    },
+    {
+      "id": "cursed-helmet",
+      "name_es": "Yelmo Maldito",
+      "name_en": "Cursed Helmet",
+      "category": "Defense",
+      "tier": 3,
+      "cost": 1910,
+      "role_fit": "tank",
+      "situational": false,
+      "counters": [
+        "pelea_larga",
+        "limpieza_oleadas"
+      ],
+      "stats": "HP +1200, DEF Mágica +20",
+      "passive_short": "Quema a enemigos cercanos con 1,2% de tu HP máximo/s y reduce su DEF Híbrida.",
+      "stat_tags": [
+        "hp_regen",
+        "def_magica"
+      ],
+      "exclude_as_counter": [
+        "burst_phys",
+        "burst_magic"
+      ],
+      "full_defense": true,
+      "synergies": [
+        {
+          "with": "guardian-helmet",
+          "reason": "El HP máximo de Yelmo del Guardián escala el daño en área de Yelmo Maldito"
+        }
+      ]
+    },
+    {
+      "id": "dagger",
+      "name_es": "Daga",
+      "name_en": "Dagger",
+      "category": "Attack",
+      "tier": 1,
+      "cost": 250,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Ataque Físico +15",
+      "passive_short": "Componente: +15 Ataque Físico."
+    },
+    {
+      "id": "demon-boots",
+      "name_es": "Botas Demoníacas",
+      "name_en": "Demon Boots",
+      "category": "Movement",
+      "tier": 3,
+      "cost": 720,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "mana_sustain"
+      ],
+      "stats": "Regen. Maná +10 cada 5s, Vel. Movimiento +40",
+      "passive_short": "Mysticism: al matar o asistir un súbdito recupera 4% de maná.",
+      "stat_tags": [
+        "mana_regen",
+        "movilidad"
+      ],
+      "exclude_as_counter": [
+        "cc",
+        "burst_phys",
+        "burst_magic"
+      ],
+      "synergies": [],
+      "full_boots": true
+    },
+    {
+      "id": "demon-hunter-sword",
+      "name_es": "Espada Cazademonios",
+      "name_en": "Demon Hunter Sword",
+      "category": "Attack",
+      "tier": 3,
+      "cost": 2180,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "high_hp",
+        "heal"
+      ],
+      "stats": "Ataque Físico +35, Vel. Ataque +20%",
+      "passive_short": "Básicos hacen 8% del HP actual del rival y recuperan HP."
+    },
+    {
+      "id": "dire-hit",
+      "name_es": "Golpe Directo",
+      "name_en": "Dire Hit",
+      "category": "Roaming",
+      "tier": 1,
+      "cost": 0,
+      "role_fit": "support",
+      "situational": false,
+      "counters": [
+        "burst_phys"
+      ],
+      "stats": "Ninguna",
+      "passive_short": "Apila Force hasta +40 Vel. Mov.; 20 pilas = Daño Verdadero extra; +30% oro/EXP (Thriving, 1000 oro)."
+    },
+    {
+      "id": "divine-glaive",
+      "name_es": "Glaiva Divina",
+      "name_en": "Divine Glaive",
+      "category": "Magic",
+      "tier": 3,
+      "cost": 1970,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "high_hp"
+      ],
+      "stats": "Poder Mágico +60, atributo único: 40% Pen. Mágica",
+      "passive_short": "Hasta +20% Penetración Mágica según la DEF Mágica del rival."
+    },
+    {
+      "id": "dominance-ice",
+      "name_es": "Hielo de Dominio",
+      "name_en": "Dominance Ice",
+      "category": "Defense",
+      "tier": 3,
+      "cost": 2010,
+      "role_fit": "both",
+      "situational": false,
+      "counters": [
+        "anti_heal",
+        "heal",
+        "shield",
+        "attack_speed"
+      ],
+      "stats": "DEF Física +40, DEF Mágica +40, Vel. Movimiento +5%",
+      "passive_short": "Lifebane: aura que reduce curación y escudos al 60% (1s); +8 DEF por enemigo cercano hasta +40.",
+      "stat_tags": [
+        "def_fisica"
+      ],
+      "exclude_as_counter": [
+        "burst_magic"
+      ],
+      "full_defense": true,
+      "synergies": []
+    },
+    {
+      "id": "dreadnaught-armor",
+      "name_es": "Armadura de Acorazado",
+      "name_en": "Dreadnaught Armor",
+      "category": "Defense",
+      "tier": 2,
+      "cost": 730,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "phys_skill"
+      ],
+      "stats": "DEF Física +30",
+      "passive_short": "Deter: al recibir una habilidad reduce el daño físico del atacante un 4% hasta 3 veces."
+    },
+    {
+      "id": "elegant-gem",
+      "name_es": "Gema Elegante",
+      "name_en": "Elegant Gem",
+      "category": "Magic",
+      "tier": 2,
+      "cost": 700,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "heal"
+      ],
+      "stats": "HP +300, Maná +380",
+      "passive_short": "Bajo 50% de HP o maná recupera 15% durante 3s (CD 60s)."
+    },
+    {
+      "id": "enchanted-talisman",
+      "name_es": "Talismán Encantado",
+      "name_en": "Enchanted Talisman",
+      "category": "Magic",
+      "tier": 3,
+      "cost": 2070,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Poder Mágico +75, HP +300, Red. Enfriamiento +15%",
+      "passive_short": "Regenera 15% de maná cada 10s y sube el tope de Red. Enfriamiento un 5%."
+    },
+    {
+      "id": "encourage",
+      "name_es": "Estímulo",
+      "name_en": "Encourage",
+      "category": "Roaming",
+      "tier": 1,
+      "cost": 0,
+      "role_fit": "both",
+      "situational": false,
+      "counters": [
+        "burst_phys",
+        "burst_magic",
+        "phys_skill"
+      ],
+      "stats": "Ninguna",
+      "passive_short": "+20 DEF Híbrida a ti y aliados cercanos; +30% oro/EXP (Thriving, desbloqueado con 1000 oro)."
+    },
+    {
+      "id": "endless-battle",
+      "name_es": "Batalla Infinita",
+      "name_en": "Endless Battle",
+      "category": "Attack",
+      "tier": 3,
+      "cost": 2330,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "true_damage",
+        "heal"
+      ],
+      "stats": "Ataque Físico +60, HP +250, Regen. Maná +5 cada 5s, Vel. Movimiento +5%, Red. Enfriamiento +10%",
+      "passive_short": "Tras una habilidad, el próximo básico inflige Daño Verdadero y cura."
+    },
+    {
+      "id": "exotic-veil",
+      "name_es": "Velo Exótico",
+      "name_en": "Exotic Veil",
+      "category": "Magic",
+      "tier": 2,
+      "cost": 600,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Poder Mágico +30, Vel. Movimiento +5%",
+      "passive_short": "Componente: +30 Poder Mágico y +5% Vel. Movimiento."
+    },
+    {
+      "id": "expert-gloves",
+      "name_es": "Guantes Expertos",
+      "name_en": "Expert Gloves",
+      "category": "Magic",
+      "tier": 1,
+      "cost": 500,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Ataque Adaptativo +30",
+      "passive_short": "Componente: +30 Ataque Adaptativo."
+    },
+    {
+      "id": "favor",
+      "name_es": "Favor",
+      "name_en": "Favor",
+      "category": "Roaming",
+      "tier": 1,
+      "cost": 0,
+      "role_fit": "support",
+      "situational": false,
+      "counters": [
+        "heal",
+        "shield"
+      ],
+      "stats": "Ninguna",
+      "passive_short": "Cada 15s, cura/escudo da +400 HP al aliado con menos vida (≤5 u.); +30% oro/EXP (Thriving, 1000 oro).",
+      "synergies": [
+        {
+          "with": "flask-of-the-oasis",
+          "reason": "La curación periódica de Favor activa el escudo extra de Frasco del Oasis cuando el aliado está bajo de vida",
+          "mode": "support"
+        }
+      ]
+    },
+    {
+      "id": "feather-of-heaven",
+      "name_es": "Pluma del Cielo",
+      "name_en": "Feather of Heaven",
+      "category": "Magic",
+      "tier": 3,
+      "cost": 2030,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "attack_speed"
+      ],
+      "stats": "Poder Mágico +60, Vel. Ataque +20%, Robo de Vida +10%, Red. Enfriamiento +5%",
+      "passive_short": "Básicos hacen daño mágico extra y ganan Vel. Ataque."
+    },
+    {
+      "id": "flame-retribution",
+      "name_es": "Retribución Llameante",
+      "name_en": "Flame Retribution",
+      "category": "Jungling",
+      "tier": 1,
+      "cost": 0,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Ninguna",
+      "passive_short": "Hunter da Daño Verdadero a súbditos; roba Ataque Físico y Poder Mágico con la activa."
+    },
+    {
+      "id": "flask-of-the-oasis",
+      "name_es": "Frasco del Oasis",
+      "name_en": "Flask of the Oasis",
+      "category": "Magic",
+      "tier": 3,
+      "cost": 1850,
+      "role_fit": "support",
+      "situational": false,
+      "counters": [],
+      "stats": "Poder Mágico +60, HP +300, Red. Enfriamiento +10%, atributo único: 12% Efecto Curación",
+      "passive_short": "Potencia curas y escudos; si el aliado baja del 35% de HP le da escudo y -2s CD.",
+      "self_synergy": [
+        "sinergia_propia"
+      ],
+      "exclude_as_counter": [
+        "heal",
+        "shield"
+      ]
+    },
+    {
+      "id": "fleeting-time",
+      "name_es": "Tiempo Fugaz",
+      "name_en": "Fleeting Time",
+      "category": "Defense",
+      "tier": 3,
+      "cost": 2050,
+      "role_fit": "both",
+      "situational": false,
+      "counters": [
+        "ulti_cd"
+      ],
+      "stats": "Ataque Adaptativo +30, HP +600, Red. Enfriamiento +15%",
+      "passive_short": "Bajas y asistencias reducen el enfriamiento del Ultimate un 30%.",
+      "stat_tags": [
+        "cdr_utilidad",
+        "hp_regen"
+      ],
+      "exclude_as_counter": [
+        "burst_phys",
+        "burst_magic",
+        "crit",
+        "attack_speed"
+      ],
+      "full_defense": true,
+      "synergies": []
+    },
+    {
+      "id": "flower-of-hope",
+      "name_es": "Flor de Esperanza",
+      "name_en": "Flower of Hope",
+      "category": "Magic",
+      "tier": 1,
+      "cost": 0,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "burst_magic"
+      ],
+      "stats": "Ataque Adaptativo +8%",
+      "passive_short": "Solo Floryn: cada 6s una habilidad o básico hace daño mágico extra a un aliado."
+    },
+    {
+      "id": "fury-hammer",
+      "name_es": "Martillo de Furia",
+      "name_en": "Fury Hammer",
+      "category": "Attack",
+      "tier": 2,
+      "cost": 830,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Ataque Físico +35, atributo único: 12 Pen. Física",
+      "passive_short": "Componente: +35 Ataque Físico y +12 Penetración Física."
+    },
+    {
+      "id": "genius-wand",
+      "name_es": "Varita Genial",
+      "name_en": "Genius Wand",
+      "category": "Magic",
+      "tier": 3,
+      "cost": 2000,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "high_hp"
+      ],
+      "stats": "Poder Mágico +75, Vel. Movimiento +5%, atributo único: 10 Pen. Mágica",
+      "passive_short": "Reduce la DEF Mágica del rival hasta 3 veces al hacer daño mágico."
+    },
+    {
+      "id": "glowing-wand",
+      "name_es": "Varita Resplandeciente",
+      "name_en": "Glowing Wand",
+      "category": "Magic",
+      "tier": 3,
+      "cost": 2050,
+      "role_fit": "both",
+      "situational": false,
+      "counters": [
+        "heal",
+        "shield",
+        "high_hp"
+      ],
+      "stats": "Poder Mágico +60, HP +300, Vel. Movimiento +5%",
+      "passive_short": "Scorch quema 1% del HP máximo/s por 3s y Lifebane reduce curación y escudos al 60% por 3s."
+    },
+    {
+      "id": "golden-staff",
+      "name_es": "Bastón Dorado",
+      "name_en": "Golden Staff",
+      "category": "Attack",
+      "tier": 3,
+      "cost": 2000,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "attack_speed"
+      ],
+      "stats": "Ataque Físico +55, Vel. Ataque +15%",
+      "passive_short": "Convierte crítico en velocidad de ataque y acelera básicos no críticos."
+    },
+    {
+      "id": "great-dragon-spear",
+      "name_es": "Lanza del Gran Dragón",
+      "name_en": "Great Dragon Spear",
+      "category": "Attack",
+      "tier": 3,
+      "cost": 2140,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Ataque Físico +70, Prob. Crítico +20%, Red. Enfriamiento +10%",
+      "passive_short": "Tras el Ultimate gana +30% Vel. Movimiento durante 7,5s."
+    },
+    {
+      "id": "guardian-helmet",
+      "name_es": "Yelmo del Guardián",
+      "name_en": "Guardian Helmet",
+      "category": "Defense",
+      "tier": 3,
+      "cost": 2500,
+      "role_fit": "tank",
+      "situational": false,
+      "counters": [
+        "anti_poke",
+        "pelea_larga",
+        "true_damage"
+      ],
+      "stats": "HP +1800, Regen. HP +20",
+      "passive_short": "Tras 5s sin combate recupera 2,5% de HP máximo por segundo.",
+      "stat_tags": [
+        "hp_regen"
+      ],
+      "exclude_as_counter": [
+        "high_hp_percent"
+      ],
+      "full_defense": true,
+      "synergies": [
+        {
+          "with": "oracle",
+          "reason": "Oráculo multiplica la regeneración continua de HP de Yelmo del Guardián"
+        }
+      ],
+      "true_damage_response": "hp_pool"
+    },
+    {
+      "id": "haass-claws",
+      "name_es": "Garras de Haas",
+      "name_en": "Haas's Claws",
+      "category": "Attack",
+      "tier": 3,
+      "cost": 2020,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "crit",
+        "attack_speed",
+        "heal"
+      ],
+      "stats": "Ataque Físico +40, Prob. Crítico +20%, Vel. Ataque +15%, atributo único: 20% Robo de Vida",
+      "passive_short": "Los críticos otorgan +20% Vel. Ataque durante 2s."
+    },
+    {
+      "id": "healing-necklace",
+      "name_es": "Collar de Curación",
+      "name_en": "Healing Necklace",
+      "category": "Defense",
+      "tier": 1,
+      "cost": 140,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "heal"
+      ],
+      "stats": "Regen. HP +4",
+      "passive_short": "Componente: +4 Regen. HP."
+    },
+    {
+      "id": "heros-ring",
+      "name_es": "Anillo del Héroe",
+      "name_en": "Hero's Ring",
+      "category": "Defense",
+      "tier": 1,
+      "cost": 450,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "HP +150, Red. Enfriamiento +5%",
+      "passive_short": "Componente: +150 HP y +5% Red. Enfriamiento."
+    },
+    {
+      "id": "holy-crystal",
+      "name_es": "Cristal Sagrado",
+      "name_en": "Holy Crystal",
+      "category": "Magic",
+      "tier": 3,
+      "cost": 3000,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "burst_magic"
+      ],
+      "stats": "Poder Mágico +165",
+      "passive_short": "Gana entre 21% y 35% de Poder Mágico extra según el nivel."
+    },
+    {
+      "id": "hunter-strike",
+      "name_es": "Golpe del Cazador",
+      "name_en": "Hunter Strike",
+      "category": "Attack",
+      "tier": 3,
+      "cost": 2010,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Ataque Físico +80, Red. Enfriamiento +10%, atributo único: 15 Pen. Física",
+      "passive_short": "5 impactos seguidos al mismo objetivo dan +50% Vel. Movimiento."
+    },
+    {
+      "id": "ice-queen-wand",
+      "name_es": "Varita de la Reina de Hielo",
+      "name_en": "Ice Queen Wand",
+      "category": "Magic",
+      "tier": 3,
+      "cost": 2040,
+      "role_fit": "support",
+      "situational": false,
+      "counters": [
+        "sustained_magic",
+        "cc"
+      ],
+      "stats": "Poder Mágico +60, Vampirismo +10%, HP +300, Vel. Movimiento +7%",
+      "passive_short": "Las habilidades ralentizan un 10% hasta 3 veces (2s) y dan +10% Vampirismo."
+    },
+    {
+      "id": "ice-retribution",
+      "name_es": "Retribución Helada",
+      "name_en": "Ice Retribution",
+      "category": "Jungling",
+      "tier": 1,
+      "cost": 0,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "cc"
+      ],
+      "stats": "Ninguna",
+      "passive_short": "Hunter da Daño Verdadero a súbditos; roba Vel. Movimiento con la activa."
+    },
+    {
+      "id": "immortality",
+      "name_es": "Inmortalidad",
+      "name_en": "Immortality",
+      "category": "Defense",
+      "tier": 3,
+      "cost": 2120,
+      "role_fit": "both",
+      "situational": false,
+      "counters": [
+        "supervivencia_late",
+        "burst"
+      ],
+      "stats": "HP +850, DEF Física +15",
+      "passive_short": "Resucita tras 2,5s con 16% de HP y escudo (CD 210s).",
+      "stat_tags": [
+        "def_fisica",
+        "hp_regen"
+      ],
+      "exclude_as_counter": [
+        "early_game"
+      ],
+      "full_defense": true,
+      "synergies": []
+    },
+    {
+      "id": "iron-hunting-bow",
+      "name_es": "Arco de Caza de Hierro",
+      "name_en": "Iron Hunting Bow",
+      "category": "Attack",
+      "tier": 1,
+      "cost": 450,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Ataque Físico +10, Red. Enfriamiento +5%",
+      "passive_short": "Componente: +10 Ataque Físico y +5% Red. Enfriamiento."
+    },
+    {
+      "id": "javelin",
+      "name_es": "Jabalina",
+      "name_en": "Javelin",
+      "category": "Attack",
+      "tier": 1,
+      "cost": 320,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Prob. Crítico +8%",
+      "passive_short": "Componente: +8% Prob. Crítico."
+    },
+    {
+      "id": "knife",
+      "name_es": "Cuchillo",
+      "name_en": "Knife",
+      "category": "Attack",
+      "tier": 1,
+      "cost": 280,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Vel. Ataque +10%",
+      "passive_short": "Componente: +10% Vel. Ataque."
+    },
+    {
+      "id": "lantern-of-hope",
+      "name_es": "Farol de Esperanza",
+      "name_en": "Lantern of Hope",
+      "category": "Magic",
+      "tier": 1,
+      "cost": 0,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Poder Mágico +20, Vel. Movimiento +4%, Red. Enfriamiento +2%",
+      "passive_short": "Solo Floryn: atributos que escalan con el nivel del héroe."
+    },
+    {
+      "id": "leather-jerkin",
+      "name_es": "Jubón de Cuero",
+      "name_en": "Leather Jerkin",
+      "category": "Defense",
+      "tier": 1,
+      "cost": 220,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "DEF Física +14",
+      "passive_short": "Componente: +14 DEF Física."
+    },
+    {
+      "id": "legion-sword",
+      "name_es": "Espada de la Legión",
+      "name_en": "Legion Sword",
+      "category": "Attack",
+      "tier": 2,
+      "cost": 910,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Ataque Físico +60",
+      "passive_short": "Componente: +60 Ataque Físico."
+    },
+    {
+      "id": "lightning-truncheon",
+      "name_es": "Porra Relámpago",
+      "name_en": "Lightning Truncheon",
+      "category": "Magic",
+      "tier": 3,
+      "cost": 2250,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "burst_magic"
+      ],
+      "stats": "Poder Mágico +75, Maná +400, Red. Enfriamiento +10%",
+      "passive_short": "Cada 6s la siguiente habilidad repite daño mágico en área."
+    },
+    {
+      "id": "magic-blade",
+      "name_es": "Hoja Mágica",
+      "name_en": "Magic Blade",
+      "category": "Attack",
+      "tier": 2,
+      "cost": 1050,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "shield",
+        "burst_phys"
+      ],
+      "stats": "Ataque Físico +25, Robo de Vida +10%",
+      "passive_short": "Bajo 30% de HP gana escudo y +50% Vel. Movimiento (CD 60s)."
+    },
+    {
+      "id": "magic-boots",
+      "name_es": "Botas Mágicas",
+      "name_en": "Magic Boots",
+      "category": "Movement",
+      "tier": 3,
+      "cost": 720,
+      "role_fit": "support",
+      "situational": false,
+      "counters": [
+        "ulti_cd",
+        "iniciacion"
+      ],
+      "stats": "HP +150, Vel. Movimiento +40, Red. Enfriamiento +10%",
+      "passive_short": "+150 HP, +10% Red. Enfriamiento y +40 Vel. Movimiento.",
+      "stat_tags": [
+        "cdr_utilidad",
+        "movilidad"
+      ],
+      "exclude_as_counter": [
+        "cc",
+        "burst_phys",
+        "burst_magic"
+      ],
+      "synergies": [],
+      "full_boots": true
+    },
+    {
+      "id": "magic-necklace",
+      "name_es": "Collar Mágico",
+      "name_en": "Magic Necklace",
+      "category": "Magic",
+      "tier": 1,
+      "cost": 120,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Regen. Maná +2 cada 5s",
+      "passive_short": "Componente: +2 Regen. Maná cada 5s."
+    },
+    {
+      "id": "magic-potion",
+      "name_es": "Poción Mágica",
+      "name_en": "Magic Potion",
+      "category": "Magic",
+      "tier": 3,
+      "cost": 1500,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Ninguna",
+      "passive_short": "Consumible: +30 Poder Mágico y +10% Red. Enfriamiento por 120s."
+    },
+    {
+      "id": "magic-resist-cloak",
+      "name_es": "Capa de Resistencia Mágica",
+      "name_en": "Magic Resist Cloak",
+      "category": "Defense",
+      "tier": 1,
+      "cost": 220,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "DEF Mágica +14",
+      "passive_short": "Componente: +14 DEF Mágica."
+    },
+    {
+      "id": "magic-wand",
+      "name_es": "Varita Mágica",
+      "name_en": "Magic Wand",
+      "category": "Magic",
+      "tier": 1,
+      "cost": 820,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Poder Mágico +45",
+      "passive_short": "Componente: +45 Poder Mágico."
+    },
+    {
+      "id": "malefic-gun",
+      "name_es": "Pistola Maligna",
+      "name_en": "Malefic Gun",
+      "category": "Attack",
+      "tier": 3,
+      "cost": 2120,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "high_hp"
+      ],
+      "stats": "Ataque Físico +40, Vel. Ataque +20%",
+      "passive_short": "+30% Penetración Física y +12% alcance de básicos."
+    },
+    {
+      "id": "malefic-roar",
+      "name_es": "Rugido Maligno",
+      "name_en": "Malefic Roar",
+      "category": "Attack",
+      "tier": 3,
+      "cost": 2060,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "high_hp"
+      ],
+      "stats": "Ataque Físico +60",
+      "passive_short": "Hasta +30% Penetración Física extra según la DEF del enemigo."
+    },
+    {
+      "id": "molten-essence",
+      "name_es": "Esencia Fundida",
+      "name_en": "Molten Essence",
+      "category": "Defense",
+      "tier": 2,
+      "cost": 800,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "high_hp"
+      ],
+      "stats": "HP +540",
+      "passive_short": "Burning Soul: quema a enemigos cercanos con 0,6% de tu HP máximo por segundo."
+    },
+    {
+      "id": "mystery-codex",
+      "name_es": "Códice Misterioso",
+      "name_en": "Mystery Codex",
+      "category": "Magic",
+      "tier": 1,
+      "cost": 300,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Poder Mágico +15",
+      "passive_short": "Componente: +15 Poder Mágico."
+    },
+    {
+      "id": "mystic-container",
+      "name_es": "Recipiente Místico",
+      "name_en": "Mystic Container",
+      "category": "Magic",
+      "tier": 2,
+      "cost": 500,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Poder Mágico +15, Vampirismo +8%",
+      "passive_short": "Componente: +15 Poder Mágico y +8% Vampirismo."
+    },
+    {
+      "id": "ogre-tomahawk",
+      "name_es": "Tomahawk de Ogro",
+      "name_en": "Ogre Tomahawk",
+      "category": "Attack",
+      "tier": 2,
+      "cost": 650,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Ataque Físico +25, HP +230",
+      "passive_short": "Componente: +25 Ataque Físico y +230 HP."
+    },
+    {
+      "id": "oracle",
+      "name_es": "Oráculo",
+      "name_en": "Oracle",
+      "category": "Defense",
+      "tier": 3,
+      "cost": 1860,
+      "role_fit": "both",
+      "situational": false,
+      "counters": [],
+      "stats": "HP +850, DEF Física +20, DEF Mágica +20, Red. Enfriamiento +10%",
+      "passive_short": "Bless: aumenta un 25% los escudos y la regeneración de HP que recibes.",
+      "stat_tags": [
+        "def_magica",
+        "cdr_utilidad"
+      ],
+      "self_synergy": [
+        "sinergia_propia"
+      ],
+      "exclude_as_counter": [
+        "shield",
+        "heal"
+      ],
+      "full_defense": true,
+      "synergies": [
+        {
+          "with": "guardian-helmet",
+          "reason": "Oráculo multiplica la regeneración continua de HP de Yelmo del Guardián"
+        },
+        {
+          "with": "queens-wings",
+          "reason": "Oráculo amplifica la curación y el robo de vida por hechizos de Alas de la Reina"
+        }
+      ]
+    },
+    {
+      "id": "power-crystal",
+      "name_es": "Cristal de Poder",
+      "name_en": "Power Crystal",
+      "category": "Magic",
+      "tier": 1,
+      "cost": 220,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Maná +280",
+      "passive_short": "Componente: +280 Maná."
+    },
+    {
+      "id": "power-potion",
+      "name_es": "Poción de Poder",
+      "name_en": "Power Potion",
+      "category": "Attack",
+      "tier": 3,
+      "cost": 1500,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Ninguna",
+      "passive_short": "Consumible: +30 Ataque Físico y +15% Robo de Vida por 120s."
+    },
+    {
+      "id": "queens-wings",
+      "name_es": "Alas de la Reina",
+      "name_en": "Queen's Wings",
+      "category": "Defense",
+      "tier": 3,
+      "cost": 2250,
+      "role_fit": "tank",
+      "situational": false,
+      "counters": [
+        "burst",
+        "burst_phys",
+        "true_damage"
+      ],
+      "stats": "Ataque Adaptativo +30, Vampirismo +10%, HP +750, Red. Enfriamiento +10%",
+      "passive_short": "Bajo 40% HP da -30% daño por 3s y -2s de enfriamiento de habilidades (CD 60s).",
+      "stat_tags": [
+        "cdr_utilidad",
+        "hp_regen"
+      ],
+      "self_synergy": [
+        "sinergia_propia"
+      ],
+      "exclude_as_counter": [
+        "heal",
+        "anti_heal"
+      ],
+      "full_defense": true,
+      "synergies": [
+        {
+          "with": "oracle",
+          "reason": "Oráculo amplifica la curación y el robo de vida por hechizos de Alas de la Reina"
+        }
+      ],
+      "true_damage_response": "damage_reduction"
+    },
+    {
+      "id": "radiant-armor",
+      "name_es": "Armadura Radiante",
+      "name_en": "Radiant Armor",
+      "category": "Defense",
+      "tier": 3,
+      "cost": 1880,
+      "role_fit": "tank",
+      "situational": false,
+      "counters": [
+        "sustained_magic"
+      ],
+      "stats": "HP +950, Regen. HP +12, DEF Mágica +40",
+      "passive_short": "Holy Blessing: apila hasta 6 veces DEF Mágica al recibir daño mágico.",
+      "stat_tags": [
+        "def_magica",
+        "hp_regen"
+      ],
+      "exclude_as_counter": [
+        "burst_magic"
+      ],
+      "full_defense": true,
+      "synergies": []
+    },
+    {
+      "id": "rapid-boots",
+      "name_es": "Botas Rápidas",
+      "name_en": "Rapid Boots",
+      "category": "Movement",
+      "tier": 3,
+      "cost": 720,
+      "role_fit": "both",
+      "situational": false,
+      "counters": [
+        "rotacion",
+        "anti_slow"
+      ],
+      "stats": "Regen. HP +12, Red. de Ralentización +35%, Vel. Movimiento +55",
+      "passive_short": "+55 Vel. Movimiento, +12 Regen. HP y -35% duración de ralentizaciones.",
+      "stat_tags": [
+        "movilidad"
+      ],
+      "exclude_as_counter": [
+        "cc",
+        "burst_phys",
+        "burst_magic"
+      ],
+      "synergies": [],
+      "full_boots": true
+    },
+    {
+      "id": "regular-spear",
+      "name_es": "Lanza Regular",
+      "name_en": "Regular Spear",
+      "category": "Attack",
+      "tier": 2,
+      "cost": 600,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Ataque Físico +20, Vel. Ataque +10%",
+      "passive_short": "Componente: +20 Ataque Físico y +10% Vel. Ataque."
+    },
+    {
+      "id": "rock-potion",
+      "name_es": "Poción de Roca",
+      "name_en": "Rock Potion",
+      "category": "Defense",
+      "tier": 3,
+      "cost": 1500,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Ninguna",
+      "passive_short": "Consumible: +500 HP máximo y -5% daño recibido por 120s."
+    },
+    {
+      "id": "rogue-meteor",
+      "name_es": "Meteoro Pícaro",
+      "name_en": "Rogue Meteor",
+      "category": "Attack",
+      "tier": 2,
+      "cost": 900,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Prob. Crítico +10%, Vel. Ataque +15%",
+      "passive_short": "Componente: +10% Prob. Crítico y +15% Vel. Ataque."
+    },
+    {
+      "id": "rose-gold-meteor",
+      "name_es": "Meteoro de Oro Rosa",
+      "name_en": "Rose Gold Meteor",
+      "category": "Attack",
+      "tier": 3,
+      "cost": 2030,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "shield",
+        "burst_phys"
+      ],
+      "stats": "Ataque Físico +30, Vel. Ataque +20%, Robo de Vida +10%",
+      "passive_short": "Bajo 30% de HP gana escudo y +50% Vel. Movimiento (CD 60s)."
+    },
+    {
+      "id": "sea-halberd",
+      "name_es": "Alabarda Marina",
+      "name_en": "Sea Halberd",
+      "category": "Attack",
+      "tier": 3,
+      "cost": 2050,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "heal",
+        "shield",
+        "high_hp"
+      ],
+      "stats": "Ataque Físico +80, Vel. Ataque +20%",
+      "passive_short": "Lifebane: reduce curación y escudos al 60% por 3s; +8% daño a rivales con más HP extra."
+    },
+    {
+      "id": "silence-robe",
+      "name_es": "Túnica del Silencio",
+      "name_en": "Silence Robe",
+      "category": "Defense",
+      "tier": 2,
+      "cost": 1020,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "HP +540, DEF Mágica +23",
+      "passive_short": "Componente: +540 HP y +23 DEF Mágica."
+    },
+    {
+      "id": "sky-piercer",
+      "name_es": "Perforacielos",
+      "name_en": "Sky Piercer",
+      "category": "Magic",
+      "tier": 3,
+      "cost": 1500,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Ataque Adaptativo +60, Vel. Movimiento +15",
+      "passive_short": "Ejecuta al héroe enemigo por debajo del 4% de HP (crece con bajas)."
+    },
+    {
+      "id": "starlium-scythe",
+      "name_es": "Guadaña de Estelio",
+      "name_en": "Starlium Scythe",
+      "category": "Magic",
+      "tier": 3,
+      "cost": 2120,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "true_damage",
+        "cc"
+      ],
+      "stats": "Poder Mágico +75, Hybrid Robo de Vida +8%, Regen. Maná +6 cada 5s, Red. Enfriamiento +10%",
+      "passive_short": "Tras una habilidad, el próximo básico hace Daño Verdadero y ralentiza 15%."
+    },
+    {
+      "id": "steel-legplates",
+      "name_es": "Grebas de Acero",
+      "name_en": "Steel Legplates",
+      "category": "Defense",
+      "tier": 2,
+      "cost": 630,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "DEF Física +35",
+      "passive_short": "Componente: +35 DEF Física."
+    },
+    {
+      "id": "swift-boots",
+      "name_es": "Botas Veloces",
+      "name_en": "Swift Boots",
+      "category": "Movement",
+      "tier": 3,
+      "cost": 720,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Vel. Ataque +15%, Vel. Movimiento +40",
+      "passive_short": "+15% Vel. Ataque y +40 Vel. Movimiento.",
+      "stat_tags": [
+        "attack_speed",
+        "movilidad"
+      ],
+      "exclude_as_counter": [
+        "cc",
+        "phys_skill",
+        "burst_phys",
+        "burst_magic"
+      ],
+      "synergies": [],
+      "full_boots": true
+    },
+    {
+      "id": "swift-crossbow",
+      "name_es": "Ballesta Veloz",
+      "name_en": "Swift Crossbow",
+      "category": "Attack",
+      "tier": 2,
+      "cost": 1000,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "attack_speed"
+      ],
+      "stats": "Vel. Ataque +20%",
+      "passive_short": "Básicos hacen 40 daño adaptativo extra y ganan Vel. Ataque."
+    },
+    {
+      "id": "throw-forbidden",
+      "name_es": "Lanzamiento Prohibido",
+      "name_en": "Throw Forbidden",
+      "category": "Movement",
+      "tier": 1,
+      "cost": 0,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Ninguna",
+      "passive_short": "Solo con Jawhead aliado: inmune a Ejector."
+    },
+    {
+      "id": "thunder-belt",
+      "name_es": "Cinturón del Trueno",
+      "name_en": "Thunder Belt",
+      "category": "Defense",
+      "tier": 3,
+      "cost": 1820,
+      "role_fit": "tank",
+      "situational": false,
+      "counters": [
+        "pelea_larga",
+        "ralentizacion",
+        "tanque_escala"
+      ],
+      "stats": "HP +600, DEF Física +15, DEF Mágica +15, Vel. Movimiento +20",
+      "passive_short": "Cada 4s el próximo básico hace Daño Verdadero en área, ralentiza 99% y sube DEF Híbrida.",
+      "stat_tags": [
+        "def_hibrida",
+        "hp_regen"
+      ],
+      "exclude_as_counter": [
+        "early_burst"
+      ],
+      "full_defense": true,
+      "synergies": [
+        {
+          "with": "blade-armor",
+          "reason": "La DEF alta de Armadura de Cuchillas escala el daño verdadero en área de Cinturón del Trueno"
+        },
+        {
+          "with": "brute-force-breastplate",
+          "reason": "La DEF extra de Coraza de Fuerza Bruta escala el daño verdadero en área de Cinturón del Trueno"
+        }
+      ]
+    },
+    {
+      "id": "tome-of-evil",
+      "name_es": "Tomo del Mal",
+      "name_en": "Tome of Evil",
+      "category": "Magic",
+      "tier": 2,
+      "cost": 950,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Poder Mágico +30, Regen. Maná +2 cada 5s, Red. Enfriamiento +10%",
+      "passive_short": "Componente: +30 Poder Mágico y +10% Red. Enfriamiento."
+    },
+    {
+      "id": "tough-boots",
+      "name_es": "Botas Resistentes",
+      "name_en": "Tough Boots",
+      "category": "Movement",
+      "tier": 3,
+      "cost": 720,
+      "role_fit": "both",
+      "situational": false,
+      "counters": [
+        "cc",
+        "burst_magic",
+        "sustained_magic"
+      ],
+      "stats": "DEF Mágica +18, Vel. Movimiento +40",
+      "passive_short": "Fortitude: reduce un 25% la duración de CC y ralentizaciones; +18 DEF Mágica.",
+      "stat_tags": [
+        "def_magica",
+        "movilidad"
+      ],
+      "exclude_as_counter": [
+        "burst_phys",
+        "crit"
+      ],
+      "synergies": [
+        {
+          "with": "brute-force-breastplate",
+          "reason": "Resiliencia y reducción de CC apilada con Coraza de Fuerza Bruta",
+          "label": "sinergia de reducción de CC"
+        }
+      ],
+      "full_boots": true
+    },
+    {
+      "id": "vampire-mallet",
+      "name_es": "Mazo Vampírico",
+      "name_en": "Vampire Mallet",
+      "category": "Attack",
+      "tier": 1,
+      "cost": 400,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "Ataque Físico +8, Robo de Vida +8%",
+      "passive_short": "Componente: +8 Ataque Físico y +8% Robo de Vida."
+    },
+    {
+      "id": "vitality-crystal",
+      "name_es": "Cristal de Vitalidad",
+      "name_en": "Vitality Crystal",
+      "category": "Defense",
+      "tier": 1,
+      "cost": 300,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [],
+      "stats": "HP +230",
+      "passive_short": "Componente: +230 HP."
+    },
+    {
+      "id": "war-axe",
+      "name_es": "Hacha de Guerra",
+      "name_en": "War Axe",
+      "category": "Attack",
+      "tier": 3,
+      "cost": 2100,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "true_damage"
+      ],
+      "stats": "Ataque Físico +35, Hybrid Robo de Vida +8%, HP +400, Red. Enfriamiento +10%",
+      "passive_short": "Apila Ataque Físico con básicos y añade 10% Daño Verdadero al máximo."
+    },
+    {
+      "id": "warrior-boots",
+      "name_es": "Botas Guerreras",
+      "name_en": "Warrior Boots",
+      "category": "Movement",
+      "tier": 3,
+      "cost": 720,
+      "role_fit": "tank",
+      "situational": false,
+      "counters": [
+        "phys_skill",
+        "burst_phys",
+        "attack_speed"
+      ],
+      "stats": "DEF Física +18, Vel. Movimiento +40",
+      "passive_short": "+18 DEF Física y hasta +20 DEF extra al recibir daño físico.",
+      "stat_tags": [
+        "def_fisica",
+        "movilidad"
+      ],
+      "exclude_as_counter": [
+        "burst_magic",
+        "sustained_magic",
+        "cc"
+      ],
+      "synergies": [],
+      "full_boots": true
+    },
+    {
+      "id": "wind-of-nature",
+      "name_es": "Viento de la Naturaleza",
+      "name_en": "Wind of Nature",
+      "category": "Attack",
+      "tier": 3,
+      "cost": 1910,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "burst_phys",
+        "crit"
+      ],
+      "stats": "Ataque Físico +30, Vel. Ataque +20%, Robo de Vida +10%",
+      "passive_short": "Activa: inmune a todo daño físico durante 2s (CD 90s)."
+    },
+    {
+      "id": "windtalker",
+      "name_es": "Hablador del Viento",
+      "name_en": "Windtalker",
+      "category": "Attack",
+      "tier": 3,
+      "cost": 1880,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "attack_speed",
+        "crit"
+      ],
+      "stats": "Prob. Crítico +20%, Vel. Ataque +35%, Vel. Movimiento +20",
+      "passive_short": "Cada pocos básicos golpea hasta 3 enemigos con daño mágico que puede criticar."
+    },
+    {
+      "id": "winter-crown",
+      "name_es": "Corona de Invierno",
+      "name_en": "Winter Crown",
+      "category": "Magic",
+      "tier": 3,
+      "cost": 1910,
+      "role_fit": "both",
+      "situational": false,
+      "counters": [
+        "burst_phys",
+        "burst_magic",
+        "cc"
+      ],
+      "stats": "Ataque Adaptativo +45, HP +400, Red. Enfriamiento +5%",
+      "passive_short": "Activa: se congela, intocable e inmune al daño por 2s (CD 100s)."
+    },
+    {
+      "id": "wishing-lantern",
+      "name_es": "Farol de Deseos",
+      "name_en": "Wishing Lantern",
+      "category": "Magic",
+      "tier": 3,
+      "cost": 2250,
+      "role_fit": "situational",
+      "situational": true,
+      "counters": [
+        "high_hp"
+      ],
+      "stats": "Poder Mágico +75, Maná +400, Red. Enfriamiento +10%",
+      "passive_short": "Cada 900 de daño mágico invoca una mariposa que hace 8% del HP actual."
+    }
+  ]
+}
