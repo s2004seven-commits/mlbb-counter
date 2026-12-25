@@ -1031,16 +1031,15 @@
 
     const img = document.createElement('img');
     img.alt = '';
-    img.loading = 'lazy';
-    img.decoding = 'async';
     img.className = 'item-icon-img';
-    let triedPng = false;
-    img.src = `assets/items/${item.id}.webp`;
+    let triedWebp = false;
     img.onerror = () => {
-      if (!triedPng) { triedPng = true; img.src = `assets/items/${item.id}.png`; return; }
+      if (!triedWebp) { triedWebp = true; img.src = `assets/items/${item.id}.webp`; return; }
       img.remove();
     };
     img.onload = () => { badge.hidden = true; };
+    img.src = `assets/items/${item.id}.png`;
+    if (img.complete && img.naturalWidth > 0) badge.hidden = true;
     wrap.appendChild(img);
     return wrap;
   }
@@ -1052,10 +1051,28 @@
   function renderDamageGrid() {
     const e = icEls();
     if (!e.icPhysicalGrid || !e.icMagicGrid) return;
-    e.icPhysicalGrid.innerHTML = '';
-    e.icMagicGrid.innerHTML = '';
     const phys = state.damageItems.filter(i => i.category === 'physical');
     const mag = state.damageItems.filter(i => i.category === 'magic');
+    const updateCounts = () => {
+      if (e.icPhysCount) e.icPhysCount.textContent = `${phys.filter(i=>state.selectedDamageItems.has(i.id)).length} seleccionados`;
+      if (e.icMagicCount) e.icMagicCount.textContent = `${mag.filter(i=>state.selectedDamageItems.has(i.id)).length} seleccionados`;
+    };
+    const sameOrder = (grid, list) => grid.children.length === list.length && list.every((it, idx) => grid.children[idx].dataset.id === it.id);
+    if (sameOrder(e.icPhysicalGrid, phys) && sameOrder(e.icMagicGrid, mag)) {
+      const syncGrid = (grid) => {
+        for (const btn of grid.children) {
+          const sel = state.selectedDamageItems.has(btn.dataset.id);
+          btn.classList.toggle('selected', sel);
+          btn.setAttribute('aria-pressed', sel ? 'true' : 'false');
+        }
+      };
+      syncGrid(e.icPhysicalGrid);
+      syncGrid(e.icMagicGrid);
+      updateCounts();
+      return;
+    }
+    e.icPhysicalGrid.innerHTML = '';
+    e.icMagicGrid.innerHTML = '';
     const makeCard = (item) => {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -1081,8 +1098,7 @@
     };
     for (const item of phys) e.icPhysicalGrid.appendChild(makeCard(item));
     for (const item of mag) e.icMagicGrid.appendChild(makeCard(item));
-    if (e.icPhysCount) e.icPhysCount.textContent = `${phys.filter(i=>state.selectedDamageItems.has(i.id)).length} seleccionados`;
-    if (e.icMagicCount) e.icMagicCount.textContent = `${mag.filter(i=>state.selectedDamageItems.has(i.id)).length} seleccionados`;
+    updateCounts();
   }
 
   function computeItemCountersBuild() {
