@@ -296,6 +296,7 @@ h1 {
 }
 .card-phys { border-top: 3px solid var(--gold-solid); }
 .card-magic { border-top: 3px solid #6366f1; }
+.card-def { border-top: 3px solid var(--early-bar); }
 .build-card { border-top: 3px solid var(--accent); }
 .card[hidden] { display: none; }
 
@@ -342,6 +343,11 @@ h1 {
   color: var(--magic);
   background: var(--magic-bg);
   border-color: var(--magic-border);
+}
+.count-pill.def {
+  color: var(--early);
+  background: var(--early-bg);
+  border-color: var(--early-border);
 }
 
 /* ===== Buscador rápido ===== */
@@ -816,6 +822,15 @@ h1 {
 .ic-grid-magic .ic-item.selected .item-icon { border-color: var(--magic-border); }
 .ic-grid-magic .ic-item.selected .ic-name-es { color: var(--late); }
 
+/* Defensa seleccionada */
+.ic-grid-def .ic-item.selected {
+  border-color: var(--early-border);
+  background: var(--early-bg);
+  box-shadow: 0 3px 10px rgba(16, 185, 129, 0.22);
+}
+.ic-grid-def .ic-item.selected .item-icon { border-color: var(--early-border); }
+.ic-grid-def .ic-item.selected .ic-name-es { color: var(--early); }
+
 .ic-check {
   position: absolute;
   top: 6px;
@@ -839,6 +854,10 @@ h1 {
 .ic-grid-magic .ic-item.selected .ic-check {
   background: #4f46e5;
   border-color: #4338ca;
+}
+.ic-grid-def .ic-item.selected .ic-check {
+  background: var(--early-bar);
+  border-color: var(--early);
 }
 
 /* ===== Counter Build list ===== */
@@ -1020,6 +1039,11 @@ h1 {
   color: var(--magic);
   background: var(--magic-bg);
   border-color: var(--magic-border);
+}
+.ic-cover-chip.def {
+  color: var(--early);
+  background: var(--early-bg);
+  border-color: var(--early-border);
 }
 
 .ic-def-why {

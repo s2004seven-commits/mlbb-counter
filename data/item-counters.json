@@ -1,8 +1,8 @@
 {
   "meta": {
     "patch": "2.2.38",
-    "purpose": "Counter items by enemy damage/utility items (physical/magic) with per-counter mechanical reasons.",
-    "count": 34
+    "purpose": "Counter items by enemy physical, magic, and defense items with per-counter mechanical reasons.",
+    "count": 47
   },
   "items": [
     {
@@ -718,10 +718,11 @@
       "id": "fleeting-time",
       "name_es": "Tiempo Fugaz",
       "name_en": "Fleeting Time",
-      "category": "magic",
+      "category": "defense",
       "tags": [
         "ulti_reset",
-        "tactical"
+        "tactical",
+        "defense"
       ],
       "counters": {
         "immortality": 2,
@@ -736,6 +737,234 @@
       "tactical_only": true,
       "why": "Cada baja o asistencia reduce el enfriamiento actual del Ultimate rival un 30%.",
       "note": "Evita morir aislado al inicio de la pelea para no regalar el reinicio de definitiva al enemigo."
+    },
+    {
+      "id": "oracle",
+      "name_es": "Oráculo",
+      "name_en": "Oracle",
+      "category": "defense",
+      "tags": [
+        "heal",
+        "shield",
+        "defense"
+      ],
+      "counters": {
+        "dominance-ice": 3
+      },
+      "reasons": {
+        "dominance-ice": "Lifebane recorta al 60% los escudos y curaciones potenciados por Bless (+25%), anulando su ventaja neta."
+      },
+      "why": "Aumenta un 25% los escudos y la regeneración de HP recibidos.",
+      "note": "Prioriza Lifebane (Hielo de Dominio en Tanque o Varita Resplandeciente en Soporte) para neutralizar su sustento potenciado."
+    },
+    {
+      "id": "queens-wings",
+      "name_es": "Alas de la Reina",
+      "name_en": "Queen's Wings",
+      "category": "defense",
+      "tags": [
+        "spell_vamp",
+        "sustained_phys",
+        "defense"
+      ],
+      "counters": {
+        "dominance-ice": 2
+      },
+      "reasons": {
+        "dominance-ice": "Lifebane recorta al 60% su +10% de vampirismo de hechizo cuando pelea bajo de vida."
+      },
+      "why": "Bajo 40% HP otorga -30% daño recibido (3s), -2s CD y +10% vampirismo de hechizo.",
+      "note": "Corta su vampirismo con Lifebane y reserva el remate para cuando expire Demonize (3s)."
+    },
+    {
+      "id": "chastise-pauldron",
+      "name_es": "Hombrera de Castigo",
+      "name_en": "Chastise Pauldron",
+      "category": "defense",
+      "tags": [
+        "heal",
+        "defense"
+      ],
+      "counters": {
+        "dominance-ice": 2
+      },
+      "reasons": {
+        "dominance-ice": "Lifebane recorta al 60% la curación de emergencia Redemption (20% HP máx. bajo 30% HP)."
+      },
+      "why": "Reduce la Vel. Ataque del atacante al 80% y cura 20% HP máx. bajo 30% HP (CD 60s).",
+      "note": "Aplica Lifebane al bajar su vida de 30% para evitar que recupere todo con Redemption."
+    },
+    {
+      "id": "guardian-helmet",
+      "name_es": "Yelmo del Guardián",
+      "name_en": "Guardian Helmet",
+      "category": "defense",
+      "tags": [
+        "heal",
+        "defense"
+      ],
+      "counters": {
+        "dominance-ice": 2
+      },
+      "reasons": {
+        "dominance-ice": "Lifebane recorta al 60% la curación de Defender en combate y frena su recuperación de HP."
+      },
+      "why": "+1.800 HP, regeneración fuera de combate y Defender contra golpes >500.",
+      "note": "Como Tanque/Soporte aplica Lifebane; tus carries deben responder con % HP (DHS, Farol de Deseos o Varita Resplandeciente)."
+    },
+    {
+      "id": "cursed-helmet",
+      "name_es": "Yelmo Maldito",
+      "name_en": "Cursed Helmet",
+      "category": "defense",
+      "tags": [
+        "sustained_magic",
+        "burn",
+        "defense"
+      ],
+      "counters": {
+        "radiant-armor": 3
+      },
+      "reasons": {
+        "radiant-armor": "Los ticks continuos de daño mágico de Burning Soul cargan al máximo Holy Blessing y compensan la reducción de Curse (-9 DEF Híbrida)."
+      },
+      "why": "Quema enemigos cercanos con 1.2% HP máx./s de daño mágico y reduce su DEF Híbrida hasta -9.",
+      "note": "Evita quedarte pegado innecesariamente al portador; Armadura Radiante neutraliza su desgaste continuo."
+    },
+    {
+      "id": "thunder-belt",
+      "name_es": "Cinturón del Trueno",
+      "name_en": "Thunder Belt",
+      "category": "defense",
+      "tags": [
+        "true_damage",
+        "slow",
+        "defense"
+      ],
+      "counters": {
+        "guardian-helmet": 2,
+        "tough-boots": 1
+      },
+      "reasons": {
+        "guardian-helmet": "Aporta +1.800 HP para absorber el Daño Verdadero en área de Thunderbolt.",
+        "tough-boots": "Reduce un 25% la duración de la ralentización del 99% que aplica cada 4s."
+      },
+      "why": "Cada 4s mete básico con Daño Verdadero escalado por DEF extra + slow 99% y apila DEF Híbrida permanente.",
+      "note": "No regales intercambios cortos en early para impedir que apile DEF Híbrida permanente."
+    },
+    {
+      "id": "dominance-ice",
+      "name_es": "Hielo de Dominio",
+      "name_en": "Dominance Ice",
+      "category": "defense",
+      "tags": [
+        "anti_heal",
+        "defense"
+      ],
+      "tactical_only": true,
+      "counters": {
+        "oracle": 2
+      },
+      "reasons": {
+        "oracle": "Solo si tienes curación o escudo propio: Bless (+25%) amortigua parcialmente el recorte de Lifebane."
+      },
+      "why": "Aura ≤5u con Lifebane (60% a curas/escudos) y +8 DEF Híbrida por enemigo cercano (sin HP base).",
+      "note": "Mantén distancia (>5u) en Soporte; Oráculo solo aporta valor si tu héroe se cura o escuda."
+    },
+    {
+      "id": "immortality",
+      "name_es": "Inmortalidad",
+      "name_en": "Immortality",
+      "category": "defense",
+      "tags": [
+        "shield",
+        "tactical",
+        "defense"
+      ],
+      "tactical_only": true,
+      "counters": {
+        "dominance-ice": 1
+      },
+      "reasons": {
+        "dominance-ice": "Lifebane reduce al 60% el escudo con el que resucita tras 2.5s."
+      },
+      "why": "Resucita tras 2.5s con 16% HP y escudo protector (CD 210s).",
+      "note": "Prepara CC/burst al terminar los 2.5s y mantén el aura Lifebane para recortar el escudo al revivir."
+    },
+    {
+      "id": "antique-cuirass",
+      "name_es": "Coraza Antigua",
+      "name_en": "Antique Cuirass",
+      "category": "defense",
+      "tags": [
+        "defense",
+        "tactical"
+      ],
+      "tactical_only": true,
+      "counters": {},
+      "reasons": {},
+      "why": "Reduce el daño físico del atacante hasta -24% al recibir habilidades.",
+      "note": "Sin counter defensivo directo (no suma puntaje): tus carries deben responder con daño mágico, verdadero o básicos."
+    },
+    {
+      "id": "athenas-shield",
+      "name_es": "Escudo de Atenea",
+      "name_en": "Athena's Shield",
+      "category": "defense",
+      "tags": [
+        "defense",
+        "tactical"
+      ],
+      "tactical_only": true,
+      "counters": {},
+      "reasons": {},
+      "why": "Reduce un 25% todo el daño mágico durante 3s; se recarga tras 5s fuera de combate.",
+      "note": "Sin counter defensivo directo (no suma puntaje): pókealo para activar y gastar sus 3s antes del combo principal."
+    },
+    {
+      "id": "blade-armor",
+      "name_es": "Armadura de Cuchillas",
+      "name_en": "Blade Armor",
+      "category": "defense",
+      "tags": [
+        "defense",
+        "tactical"
+      ],
+      "tactical_only": true,
+      "counters": {},
+      "reasons": {},
+      "why": "+80 DEF Física, -20% daño crítico y refleja daño físico ante ataques básicos.",
+      "note": "Sin counter defensivo directo (no suma puntaje): tus carries deben responder con penetración % o daño mágico/verdadero."
+    },
+    {
+      "id": "brute-force-breastplate",
+      "name_es": "Coraza de Fuerza Bruta",
+      "name_en": "Brute Force Breastplate",
+      "category": "defense",
+      "tags": [
+        "defense",
+        "tactical"
+      ],
+      "tactical_only": true,
+      "counters": {},
+      "reasons": {},
+      "why": "Apila ataque y Vel. Mov.; al máximo (6 pilas) otorga +25% reducción de CC.",
+      "note": "Sin counter defensivo directo (no suma puntaje): burst rápido antes de 6 pilas o CC no reducible (supresión/knock-up)."
+    },
+    {
+      "id": "radiant-armor",
+      "name_es": "Armadura Radiante",
+      "name_en": "Radiant Armor",
+      "category": "defense",
+      "tags": [
+        "defense",
+        "tactical"
+      ],
+      "tactical_only": true,
+      "counters": {},
+      "reasons": {},
+      "why": "Apila hasta 6 cargas de DEF Mágica al recibir daño mágico continuo.",
+      "note": "Sin counter defensivo directo (no suma puntaje): tus carries deben usar Glaiva Divina, burst mágico en 1 golpe o daño físico."
     }
   ]
 }

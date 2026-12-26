@@ -1,5 +1,5 @@
 // Service Worker — MLBB Counter Build (PWA offline ligero)
-const CACHE_NAME = 'mlbb-counter-v2.2.38-1';
+const CACHE_NAME = 'mlbb-counter-v2.2.38-2';
 const CORE_ASSETS = [
   './',
   './index.html',

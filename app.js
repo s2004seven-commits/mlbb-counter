@@ -21,8 +21,10 @@
     icSearchEmpty: $('icSearchEmpty'),
     icPhysCard: $('icPhysCard'),
     icMagicCard: $('icMagicCard'),
+    icDefenseCard: $('icDefenseCard'),
     icPhysicalGrid: $('icPhysicalGrid'),
     icMagicGrid: $('icMagicGrid'),
+    icDefenseGrid: $('icDefenseGrid'),
     icBuildStrip: $('icBuildStrip'),
     icBuildList: $('icBuildList'),
     icTactical: $('icTactical'),
@@ -31,6 +33,7 @@
     icSelectedCount: $('icSelectedCount'),
     icPhysCount: $('icPhysCount'),
     icMagicCount: $('icMagicCount'),
+    icDefCount: $('icDefCount'),
     icBuildSub: $('icBuildSub'),
     icTotalGold: $('icTotalGold'),
     icContextBar: $('icContextBar'),
@@ -161,9 +164,10 @@
   }
 
   function renderDamageGrid() {
-    if (!el.icPhysicalGrid || !el.icMagicGrid) return;
+    if (!el.icPhysicalGrid || !el.icMagicGrid || !el.icDefenseGrid) return;
     const phys = state.damageItems.filter((i) => i.category === 'physical');
     const mag = state.damageItems.filter((i) => i.category === 'magic');
+    const def = state.damageItems.filter((i) => i.category === 'defense');
     const q = norm(state.searchQuery);
 
     const matchesQuery = (id) => {
@@ -177,6 +181,7 @@
     const applyCountsAndFilter = () => {
       if (el.icPhysCount) el.icPhysCount.textContent = `${phys.filter((i) => state.selectedDamageItems.has(i.id)).length} seleccionados`;
       if (el.icMagicCount) el.icMagicCount.textContent = `${mag.filter((i) => state.selectedDamageItems.has(i.id)).length} seleccionados`;
+      if (el.icDefCount) el.icDefCount.textContent = `${def.filter((i) => state.selectedDamageItems.has(i.id)).length} seleccionados`;
       if (el.icSearchClear) el.icSearchClear.hidden = !state.searchQuery;
 
       const syncGrid = (grid) => {
@@ -193,19 +198,22 @@
       };
       const vPhys = syncGrid(el.icPhysicalGrid);
       const vMag = syncGrid(el.icMagicGrid);
+      const vDef = syncGrid(el.icDefenseGrid);
       if (el.icPhysCard) el.icPhysCard.hidden = !!q && vPhys === 0;
       if (el.icMagicCard) el.icMagicCard.hidden = !!q && vMag === 0;
-      if (el.icSearchEmpty) el.icSearchEmpty.hidden = !q || (vPhys + vMag > 0);
+      if (el.icDefenseCard) el.icDefenseCard.hidden = !!q && vDef === 0;
+      if (el.icSearchEmpty) el.icSearchEmpty.hidden = !q || (vPhys + vMag + vDef > 0);
     };
 
     const sameOrder = (grid, list) => grid.children.length === list.length && list.every((it, idx) => grid.children[idx].dataset.id === it.id);
-    if (sameOrder(el.icPhysicalGrid, phys) && sameOrder(el.icMagicGrid, mag)) {
+    if (sameOrder(el.icPhysicalGrid, phys) && sameOrder(el.icMagicGrid, mag) && sameOrder(el.icDefenseGrid, def)) {
       applyCountsAndFilter();
       return;
     }
 
     el.icPhysicalGrid.innerHTML = '';
     el.icMagicGrid.innerHTML = '';
+    el.icDefenseGrid.innerHTML = '';
     const makeCard = (item) => {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -238,6 +246,7 @@
     };
     for (const item of phys) el.icPhysicalGrid.appendChild(makeCard(item));
     for (const item of mag) el.icMagicGrid.appendChild(makeCard(item));
+    for (const item of def) el.icDefenseGrid.appendChild(makeCard(item));
     applyCountsAndFilter();
   }
 
@@ -253,7 +262,7 @@
     if (!selected.length) return null;
     const sample = selected.filter((d) => !d.tactical_only);
     const physCount = sample.filter((d) => d.category === 'physical').length;
-    const magicCount = sample.filter((d) => d.category === 'magic').length;
+    const magicCount = sample.filter((d) => d.category === 'magic' || (d.category === 'defense' && (d.tags || []).includes('sustained_magic'))).length;
 
     const candidates = [];
     const addCand = (id, score, reason) => {
@@ -266,7 +275,7 @@
     const toughExp = explicitBootScores.get('tough-boots')?.score || 0;
     const rapidExp = explicitBootScores.get('rapid-boots')?.score || 0;
 
-    if (sample.length === 0) {
+    if (physCount === 0 && magicCount === 0 && warriorExp === 0 && toughExp === 0 && rapidExp === 0) {
       const fallbackId = ctx.isRangedSupport ? 'magic-boots' : 'tough-boots';
       const fallbackDef = state.itemById[fallbackId] || state.itemById['tough-boots'] || state.itemById['warrior-boots'];
       if (!fallbackDef) return null;
@@ -274,8 +283,8 @@
         def: fallbackDef,
         score: 0,
         reason: fallbackId === 'magic-boots'
-          ? '+10% enfriamiento y movilidad segura para Soporte ante ítems tácticos'
-          : 'Defensa mágica y -25% duración de CC como opción segura ante ítems tácticos',
+          ? '+10% enfriamiento y movilidad segura para Soporte ante ítems tácticos o defensivos'
+          : 'Defensa mágica y -25% duración de CC como opción segura ante ítems tácticos o defensivos',
         covered: [],
         altBoots: [],
       };
@@ -767,7 +776,7 @@
       const empty = document.createElement('div');
       empty.className = 'ic-empty';
       const msg = document.createElement('div');
-      msg.textContent = 'Elige ítems de daño físico o mágico para generar una build counter automática con orden de compra y motivos.';
+      msg.textContent = 'Elige ítems de daño físico, mágico o defensa rival para generar una build counter automática con orden de compra y motivos.';
       empty.appendChild(msg);
 
       const presetRow = document.createElement('div');
@@ -933,7 +942,8 @@
         coverChips.appendChild(coverCount);
         for (const d of row.covered) {
           const chip = document.createElement('span');
-          chip.className = `ic-cover-chip ${d.category === 'magic' ? 'magic' : 'phys'}`;
+          const chipCat = d.category === 'magic' ? 'magic' : d.category === 'defense' ? 'def' : 'phys';
+          chip.className = `ic-cover-chip ${chipCat}`;
           chip.textContent = d.name_es;
           coverChips.appendChild(chip);
         }
