@@ -1,8 +1,8 @@
 {
   "meta": {
     "patch": "2.2.38",
-    "purpose": "Counter items by enemy damage items (physical/magic).",
-    "count": 31
+    "purpose": "Counter items by enemy damage/utility items (physical/magic) with per-counter mechanical reasons.",
+    "count": 34
   },
   "items": [
     {
@@ -17,10 +17,16 @@
       ],
       "counters": {
         "chastise-pauldron": 3,
-        "dominance-ice": 2
+        "dominance-ice": 2,
+        "blade-armor": 1
       },
-      "why": "Escala con tu HP actual por cada básico; frena su AS y no apiles solo HP sin armadura.",
-      "note": "Escala con tu HP actual por cada básico; frena su AS y no apiles solo HP sin armadura."
+      "reasons": {
+        "chastise-pauldron": "Reduce su Vel. Ataque y tope al 80% por 2s, frenando los golpes con 8% de HP actual de Engulf y dándote DEF Física.",
+        "dominance-ice": "Lifebane recorta al 60% la curación plana por golpe de Devour y aporta DEF Física contra Engulf.",
+        "blade-armor": "Aporta +80 DEF Física para mitigar el daño físico por % HP y refleja daño a cada básico."
+      },
+      "why": "Inflige 8% del HP actual en daño físico y cura HP plano por básico; frena su Vel. Ataque y corta su robo de vida.",
+      "note": "Inflige 8% del HP actual en daño físico y cura HP plano por básico; evita apilar solo HP sin armadura."
     },
     {
       "id": "golden-staff",
@@ -33,11 +39,14 @@
       ],
       "counters": {
         "chastise-pauldron": 3,
-        "dominance-ice": 3,
         "blade-armor": 1
       },
-      "why": "Convierte crítico en velocidad de ataque y repite efectos on-hit. Blade Armor pierde su pasiva anticrítico, aunque conserva reflejo y armadura plana.",
-      "note": "Convierte crítico en velocidad de ataque y repite efectos on-hit. Blade Armor pierde su pasiva anticrítico, aunque conserva reflejo y armadura plana."
+      "reasons": {
+        "chastise-pauldron": "Único ítem que recorta su Vel. Ataque y su tope al 80%, frenando las activaciones triples de Endless Strike.",
+        "blade-armor": "Pierde su pasiva anticrítico porque no hay críticos, pero aún aporta +80 DEF Física y refleja daño de cada básico repetido."
+      },
+      "why": "Convierte crítico en Vel. Ataque y activa efectos on-hit 2 veces extra; se frena reduciendo su Vel. Ataque con Hombrera de Castigo.",
+      "note": "Convierte crítico en Vel. Ataque y activa efectos on-hit 2 veces extra. Hielo de Dominio ya no frena Vel. Ataque."
     },
     {
       "id": "corrosion-scythe",
@@ -50,27 +59,38 @@
         "on_hit"
       ],
       "counters": {
-        "dominance-ice": 2,
-        "chastise-pauldron": 2,
-        "rapid-boots": 2
+        "chastise-pauldron": 3,
+        "rapid-boots": 2,
+        "tough-boots": 1
       },
-      "why": "Ralentiza con cada básico y sube su AS; frena la acumulación de cargas y reduce la ralentización con Botas Rápidas.",
-      "note": "Ralentiza con cada básico y sube su AS; frena la acumulación de cargas y reduce la ralentización con Botas Rápidas."
+      "reasons": {
+        "chastise-pauldron": "Reduce su Vel. Ataque al 80%, impidiendo que apile rápido Impulse y las 5 cargas de ralentización de Corrosion.",
+        "rapid-boots": "Reduce un 35% la duración de la ralentización continua aplicada por Corrosion.",
+        "tough-boots": "Reduce un 25% la duración de la ralentización y ayuda si el rival también combina control de masas."
+      },
+      "why": "Apila hasta +60% Vel. Ataque total, +80 daño físico por golpe y ralentización acumulable en básicos.",
+      "note": "Frena sus pilas con Hombrera de Castigo y mitiga la ralentización con Botas Rápidas (Hielo de Dominio ya no reduce AS)."
     },
     {
       "id": "berserkers-fury",
-      "name_es": "Furia del Berserker",
+      "name_es": "Furia de Berserker",
       "name_en": "Berserker's Fury",
       "category": "physical",
       "tags": [
         "crit",
-        "burst_phys"
+        "burst_phys",
+        "true_damage"
       ],
       "counters": {
-        "blade-armor": 3
+        "blade-armor": 3,
+        "guardian-helmet": 2
       },
-      "why": "Sube fuertemente el daño crítico; Blade Armor reduce el % de daño crítico y refleja daño físico.",
-      "note": "Sube fuertemente el daño crítico; Blade Armor reduce el % de daño crítico y refleja daño físico."
+      "reasons": {
+        "blade-armor": "Reduce un 20% el daño crítico recibido, aporta +80 DEF Física y refleja daño físico al atacante.",
+        "guardian-helmet": "Aporta +1.800 HP contra el +12% de Daño Verdadero de Doom y la pasiva Defender amortigua críticos individuales >500."
+      },
+      "why": "Sube el daño crítico (+30%) y su pasiva Doom añade +12% de Daño Verdadero sobre cada crítico antes de mitigación.",
+      "note": "Combina Armadura de Cuchillas contra el crítico físico con HP máximo (Yelmo del Guardián) para absorber el 12% de Daño Verdadero."
     },
     {
       "id": "haass-claws",
@@ -84,10 +104,16 @@
       ],
       "counters": {
         "dominance-ice": 3,
-        "blade-armor": 3
+        "blade-armor": 3,
+        "chastise-pauldron": 1
       },
-      "why": "Crítico alto + robo de vida continuo; Dominance Ice corta el robo de vida (Lifebane) y Blade Armor mitiga críticos.",
-      "note": "Crítico alto + robo de vida continuo; Dominance Ice corta el robo de vida (Lifebane) y Blade Armor mitiga críticos."
+      "reasons": {
+        "dominance-ice": "Lifebane recorta al 60% su 20% de robo de vida continuo en cada pelea.",
+        "blade-armor": "Reduce un 20% el daño de sus críticos (que activan Frenzy) y devuelve daño físico al atacante.",
+        "chastise-pauldron": "Frena el pico de +20% Vel. Ataque que obtiene al encadenar críticos."
+      },
+      "why": "Combina 20% robo de vida, 20% crítico y +20% Vel. Ataque adicional al dar críticos.",
+      "note": "Corta su sustento con Lifebane y mitiga los críticos con Armadura de Cuchillas."
     },
     {
       "id": "windtalker",
@@ -101,14 +127,18 @@
       ],
       "counters": {
         "blade-armor": 2,
-        "dominance-ice": 2
+        "chastise-pauldron": 2
       },
-      "why": "Su daño principal sale de básicos críticos y AS; el área mágica es secundaria.",
-      "note": "Su daño principal sale de básicos críticos y AS; el área mágica es secundaria."
+      "reasons": {
+        "blade-armor": "Reduce un 20% el daño de sus críticos y refleja daño en cada básico que recarga Typhoon.",
+        "chastise-pauldron": "Frena su +35% de Vel. Ataque al 80%, alargando el tiempo entre descargas de Typhoon."
+      },
+      "why": "Otorga +35% Vel. Ataque, +20% crítico y descargas periódicas Typhoon que pueden hacer crítico.",
+      "note": "El daño mágico de Typhoon es secundario; prioriza armadura anticrítico y freno de Vel. Ataque."
     },
     {
       "id": "great-dragon-spear",
-      "name_es": "Gran Lanza del Dragón",
+      "name_es": "Lanza del Gran Dragón",
       "name_en": "Great Dragon Spear",
       "category": "physical",
       "tags": [
@@ -117,14 +147,19 @@
         "mobility"
       ],
       "counters": {
-        "blade-armor": 2
+        "blade-armor": 2,
+        "chastise-pauldron": 1
       },
-      "why": "Mitiga sus críticos y usa CC directo para cortar su impulso de velocidad tras lanzar definitiva.",
-      "note": "Mitiga sus críticos y usa CC directo para cortar su impulso de velocidad tras lanzar definitiva."
+      "reasons": {
+        "blade-armor": "Mitiga un 20% su daño crítico y ralentiza al atacante un 15% al golpearte.",
+        "chastise-pauldron": "Frena la cadencia de básicos si aprovecha su ventana de velocidad tras lanzar Ultimate."
+      },
+      "why": "Crítico + CDR y +30% Vel. Mov. por 7.5s tras usar Ultimate para perseguir o kitear.",
+      "note": "Mitiga sus críticos y reserva CC duro para frenar su impulso de 7.5s."
     },
     {
       "id": "malefic-roar",
-      "name_es": "Rugido Maléfico",
+      "name_es": "Rugido Maligno",
       "name_en": "Malefic Roar",
       "category": "physical",
       "tags": [
@@ -132,15 +167,22 @@
       ],
       "counters": {
         "guardian-helmet": 3,
+        "antique-cuirass": 2,
         "queens-wings": 2,
         "immortality": 2
       },
-      "why": "Penetración física porcentual: apilar solo armadura pierde rendimiento; combina HP máximo/reducción de daño con 1 pieza defensiva clave.",
-      "note": "Penetración física porcentual: apilar solo armadura pierde rendimiento; combina HP máximo/reducción de daño con 1 pieza defensiva clave."
+      "reasons": {
+        "guardian-helmet": "Aporta +1.800 HP y pasiva Defender, completamente inmunes al 30–60% de penetración física.",
+        "antique-cuirass": "Su pasiva Deter (-24% daño físico del atacante) no se ve penetrada por Rugido Maligno.",
+        "queens-wings": "Reduce un 30% el daño recibido bajo 40% HP; mitigación porcentual que la penetración no atraviesa.",
+        "immortality": "Otorga una segunda barra de vida y escudo para resistir cuando tu armadura pierde valor."
+      },
+      "why": "Penetración física de 30% hasta 60% según tu armadura; apilar solo DEF Física pierde rendimiento.",
+      "note": "Combina HP máximo y reducción porcentual de daño en lugar de apilar armadura plana."
     },
     {
       "id": "malefic-gun",
-      "name_es": "Pistola Maléfica",
+      "name_es": "Pistola Maligna",
       "name_en": "Malefic Gun",
       "category": "physical",
       "tags": [
@@ -150,14 +192,20 @@
       ],
       "counters": {
         "guardian-helmet": 3,
+        "chastise-pauldron": 2,
         "queens-wings": 2
       },
-      "why": "Penetra armadura % y extiende alcance; prioriza HP máximo y cierra distancia rápido (Ocultamiento/CC).",
-      "note": "Penetra armadura % y extiende alcance; prioriza HP máximo y cierra distancia rápido (Ocultamiento/CC)."
+      "reasons": {
+        "guardian-helmet": "El HP máximo (+1.800) y Defender no sufren pérdida frente a su +30% de penetración física.",
+        "chastise-pauldron": "Frena su Vel. Ataque al 80% y aporta HP + curación Redemption cuando logras entrar al intercambio.",
+        "queens-wings": "Reduce un 30% el daño bajo 40% HP para aguantar mientras cierras la distancia extra."
+      },
+      "why": "Aporta +30% Pen. Física, +12% de alcance en básicos y +10% Vel. Mov. al golpear.",
+      "note": "Prioriza HP máximo, frena su AS y usa Ocultamiento (Conceal) para cerrar el alcance extra."
     },
     {
       "id": "blade-of-the-heptaseas",
-      "name_es": "Espada de los Siete Mares",
+      "name_es": "Hoja de los Siete Mares",
       "name_en": "Blade of the Heptaseas",
       "category": "physical",
       "tags": [
@@ -166,14 +214,21 @@
         "burst_phys"
       ],
       "counters": {
-        "antique-cuirass": 2
+        "antique-cuirass": 2,
+        "guardian-helmet": 2,
+        "warrior-boots": 1
       },
-      "why": "La pasiva entra en un básico (Antique Cuirass no frena ese primer golpe), pero sí reduce el resto del combo de habilidades. Pókealo para reiniciar su emboscada.",
-      "note": "La pasiva entra en un básico (Antique Cuirass no frena ese primer golpe), pero sí reduce el resto del combo de habilidades. Pókealo para reiniciar su emboscada."
+      "reasons": {
+        "antique-cuirass": "No frena el primer básico de Ambush, pero sí reduce hasta un 24% el resto del combo de habilidades.",
+        "guardian-helmet": "Su pasiva Defender amortigua el pico >500 del básico inicial de emboscada y suma gran colchón de HP.",
+        "warrior-boots": "Su DEF Física (+18 hasta +38) neutraliza en early los +15 de penetración física plana."
+      },
+      "why": "+15 Pen. Física plana y un básico potenciado con 40% de ralentización tras 5s fuera de combate.",
+      "note": "Pókealo para reiniciar los 5s de Ambush y reduce su combo posterior con Coraza Antigua."
     },
     {
       "id": "hunter-strike",
-      "name_es": "Golpe de Cazador",
+      "name_es": "Golpe del Cazador",
       "name_en": "Hunter Strike",
       "category": "physical",
       "tags": [
@@ -182,14 +237,19 @@
         "mobility"
       ],
       "counters": {
-        "antique-cuirass": 3
+        "antique-cuirass": 3,
+        "warrior-boots": 1
       },
-      "why": "Se activa tras encadenar golpes de combo; Antique Cuirass baja su ataque físico durante la secuencia.",
-      "note": "Se activa tras encadenar golpes de combo; Antique Cuirass baja su ataque físico durante la secuencia."
+      "reasons": {
+        "antique-cuirass": "Cada habilidad del combo necesario para activar Retribution apila Deter hasta -24% daño físico.",
+        "warrior-boots": "Su DEF Física (+18 hasta +38) compensa los +15 de penetración física plana en early/mid."
+      },
+      "why": "+80 Atq. Físico, +15 Pen. Física plana y +50% Vel. Mov. tras golpear 5 veces seguidas.",
+      "note": "Coraza Antigua castiga directamente la secuencia de 5 golpes de habilidad."
     },
     {
       "id": "blade-of-despair",
-      "name_es": "Filo Desesperante",
+      "name_es": "Hoja de la Desesperación",
       "name_en": "Blade of Despair",
       "category": "physical",
       "tags": [
@@ -197,15 +257,23 @@
         "execute_bonus"
       ],
       "counters": {
-        "antique-cuirass": 2,
-        "blade-armor": 2
+        "antique-cuirass": 3,
+        "blade-armor": 2,
+        "guardian-helmet": 2,
+        "queens-wings": 1
       },
-      "why": "Daño físico plano alto con bono bajo 50% HP; elige Antique si es de habilidades o Blade Armor si es de críticos.",
-      "note": "Daño físico plano alto con bono bajo 50% HP; elige Antique si es de habilidades o Blade Armor si es de críticos."
+      "reasons": {
+        "antique-cuirass": "Si el portador es de habilidades, Deter recorta hasta un 24% su altísimo Ataque Físico.",
+        "blade-armor": "Si el portador es de básicos críticos, aporta +80 DEF Física y -20% de daño crítico.",
+        "guardian-helmet": "Defender recupera vida en golpes >500 y los +1.800 HP retrasan que bajes del umbral del 50% HP.",
+        "queens-wings": "Corta un 30% el daño recibido bajo 40% HP justo cuando Despair activa su +25% de ataque."
+      },
+      "why": "+160 Atq. Físico plano y +25% de ataque extra contra objetivos bajo 50% HP.",
+      "note": "Elige Coraza Antigua (habilidades) o Armadura de Cuchillas (críticos) y evita quedarte bajo 50% HP."
     },
     {
       "id": "endless-battle",
-      "name_es": "Batalla Sin Fin",
+      "name_es": "Batalla Infinita",
       "name_en": "Endless Battle",
       "category": "physical",
       "tags": [
@@ -215,10 +283,16 @@
       ],
       "counters": {
         "guardian-helmet": 3,
-        "dominance-ice": 1
+        "dominance-ice": 2,
+        "antique-cuirass": 1
       },
-      "why": "Daño verdadero tras habilidad (ignora armadura); responde con HP máximo y anti-heal si depende de su sustento.",
-      "note": "Daño verdadero tras habilidad (ignora armadura); responde con HP máximo y anti-heal si depende de su sustento."
+      "reasons": {
+        "guardian-helmet": "Los +1.800 HP son la respuesta directa al 60% Atq. Físico en Daño Verdadero que ignora armadura.",
+        "dominance-ice": "Lifebane reduce al 60% la curación que obtiene cada 1.5s con Divine Justice.",
+        "antique-cuirass": "Reduce el daño de las habilidades que usa para disparar cada ciclo de Divine Justice."
+      },
+      "why": "Tras lanzar habilidad, el próximo básico mete Daño Verdadero y cura HP cada 1.5s.",
+      "note": "Prioriza HP máximo contra el Daño Verdadero y Lifebane para frenar su sustento continuo."
     },
     {
       "id": "sky-piercer",
@@ -231,11 +305,17 @@
       ],
       "counters": {
         "immortality": 2,
-        "winter-crown": 2
+        "winter-crown": 2,
+        "queens-wings": 1
+      },
+      "reasons": {
+        "immortality": "Permite revivir si te ejecuta al cruzar el umbral del 4–12% HP.",
+        "winter-crown": "La activa Frozen (2s invulnerable) evita el golpe que dispara la ejecución.",
+        "queens-wings": "Reduce un 30% el daño bajo 40% HP para frenar la caída hacia el umbral de ejecución."
       },
       "tactical_only": true,
-      "why": "Ejecuta al bajar de cierto % HP; la armadura no sirve en el umbral. Necesitas revivir, invulnerabilidad o evitar pelear con poca vida.",
-      "note": "Ejecuta al bajar de cierto % HP; la armadura no sirve en el umbral. Necesitas revivir, invulnerabilidad o evitar pelear con poca vida."
+      "why": "Ejecuta al bajar de 4% hasta 12% HP (80 pilas); la armadura no sirve contra el umbral.",
+      "note": "Necesitas revivir, invulnerabilidad, curación de emergencia o evitar pelear con poca vida; enfoca al portador para bajarle el 30% de pilas."
     },
     {
       "id": "war-axe",
@@ -249,10 +329,16 @@
       ],
       "counters": {
         "dominance-ice": 3,
-        "antique-cuirass": 2
+        "antique-cuirass": 2,
+        "guardian-helmet": 2
       },
-      "why": "Acumula ataque, vampirismo y daño verdadero al máximo de cargas; corta curación y reduce sus habilidades antes de que cargue.",
-      "note": "Acumula ataque, vampirismo y daño verdadero al máximo de cargas; corta curación y reduce sus habilidades antes de que cargue."
+      "reasons": {
+        "dominance-ice": "Lifebane recorta al 60% el vampirismo híbrido que sostiene al portador durante peleas largas.",
+        "antique-cuirass": "Reduce hasta un 24% el daño físico de habilidades antes y después de completar las 6 pilas.",
+        "guardian-helmet": "Aporta +1.800 HP para absorber el +10% de Daño Verdadero que libera al máximo de pilas."
+      },
+      "why": "Apila hasta +72 Atq. Físico, 8% vampirismo híbrido y +10% de Daño Verdadero al máximo de cargas.",
+      "note": "Corta su curación con Lifebane, frena sus habilidades con Coraza Antigua y suma HP contra el daño verdadero."
     },
     {
       "id": "sea-halberd",
@@ -266,10 +352,15 @@
       "counters": {
         "oracle": 2,
         "antique-cuirass": 2,
-        "dominance-ice": 1
+        "warrior-boots": 1
       },
-      "why": "Corta curaciones/escudos y pega extra por diferencia de HP adicional (no HP total); equilibra armadura y usa Oráculo solo si te curas/escudas.",
-      "note": "Corta curaciones/escudos y pega extra por diferencia de HP adicional (no HP total); equilibra armadura y usa Oráculo solo si te curas/escudas."
+      "reasons": {
+        "oracle": "Solo si tienes curación o escudo propio: su +25% compensa parte del recorte de Lifebane.",
+        "antique-cuirass": "Mitiga el daño físico mediante reducción (-24%) y armadura en vez de inflar solo HP extra frente a Punish.",
+        "warrior-boots": "Suma hasta +38 DEF Física barata sin aumentar tu HP adicional."
+      },
+      "why": "Aplica Lifebane (60% a curas/escudos) y Punish (+8% de daño si tienes más HP adicional que el atacante).",
+      "note": "Equilibra armadura en lugar de apilar solo HP extra; Oráculo solo aporta valor si te curas o escudas."
     },
     {
       "id": "wind-of-nature",
@@ -281,9 +372,10 @@
         "tactical"
       ],
       "counters": {},
+      "reasons": {},
       "tactical_only": true,
-      "why": "Inmunidad temporal a daño físico. Fuerza la activa con amague/CC antes de gastar tu definitiva; el daño mágico sí la atraviesa.",
-      "note": "Inmunidad temporal a daño físico. Fuerza la activa con amague/CC antes de gastar tu definitiva; el daño mágico sí la atraviesa."
+      "why": "Inmunidad activa a todo daño físico por 2s (1s si no es Tirador; CD 90s).",
+      "note": "Sin counter defensivo directo: amaga para forzar la activa, aplica CC durante los 2s o usa daño mágico/verdadero."
     },
     {
       "id": "rose-gold-meteor",
@@ -296,10 +388,13 @@
         "defensive_atk"
       ],
       "counters": {
-        "dominance-ice": 2
+        "dominance-ice": 3
       },
-      "why": "Lifebane de Dominance Ice reduce el escudo protector que genera al bajar de vida.",
-      "note": "Lifebane de Dominance Ice reduce el escudo protector que genera al bajar de vida."
+      "reasons": {
+        "dominance-ice": "Lifebane reduce al 60% tanto el escudo de emergencia Lifeline como su 10% de robo de vida."
+      },
+      "why": "Otorga DEF Híbrida extra, 10% robo de vida y un escudo salvavidas + Vel. Mov. bajo 30% HP.",
+      "note": "Lifebane recorta su escudo y su sustento; guarda CC para rematar cuando expire Lifeline."
     },
     {
       "id": "holy-crystal",
@@ -311,14 +406,19 @@
         "high_magic"
       ],
       "counters": {
-        "athenas-shield": 3
+        "athenas-shield": 3,
+        "guardian-helmet": 2
       },
-      "why": "Dispara el poder mágico total para combos de un solo golpe; Athena reduce en % todo el burst entrante.",
-      "note": "Dispara el poder mágico total para combos de un solo golpe; Athena reduce en % todo el burst entrante."
+      "reasons": {
+        "athenas-shield": "Reduce un 25% todo el burst mágico entrante durante 3s, incluyendo el golpe disparador.",
+        "guardian-helmet": "Defender amortigua ráfagas mágicas individuales >500 y sus +1.800 HP evitan caer de un solo combo."
+      },
+      "why": "+165 Poder Mágico y hasta +35% Poder Mágico total extra para combos de un solo golpe.",
+      "note": "Escudo de Atenea es la respuesta principal frente al burst mágico."
     },
     {
       "id": "lightning-truncheon",
-      "name_es": "Porrazo Relampagueante",
+      "name_es": "Porra Relámpago",
       "name_en": "Lightning Truncheon",
       "category": "magic",
       "tags": [
@@ -326,10 +426,15 @@
         "aoe"
       ],
       "counters": {
-        "athenas-shield": 3
+        "athenas-shield": 3,
+        "guardian-helmet": 1
       },
-      "why": "Descarga mágica puntual en área; Athena absorbe justo ese pico de daño.",
-      "note": "Descarga mágica puntual en área; Athena absorbe justo ese pico de daño."
+      "reasons": {
+        "athenas-shield": "Su recarga de 5s fuera de combate encaja exactamente con la cadencia de 6s de Resonate, recortando el 25% de la descarga.",
+        "guardian-helmet": "Defender recupera vida cuando el pico de Resonate supera los 500 de daño en un solo golpe."
+      },
+      "why": "Cada 6s dispara un eco mágico en área de 255 (+85% Poder Mágico Total).",
+      "note": "Escudo de Atenea absorbe el pico de daño cada vez que Resonate se activa."
     },
     {
       "id": "glowing-wand",
@@ -345,8 +450,12 @@
         "radiant-armor": 3,
         "oracle": 1
       },
-      "why": "Quemadura por múltiples ticks y anti-curación; Radiant acumula reducción en daño continuo (Oráculo solo si tienes curación/escudo propio).",
-      "note": "Quemadura por múltiples ticks y anti-curación; Radiant acumula reducción en daño continuo (Oráculo solo si tienes curación/escudo propio)."
+      "reasons": {
+        "radiant-armor": "Los ticks repetidos de quemadura de Scorch cargan y mantienen al máximo las 6 pilas de DEF Mágica de Holy Blessing.",
+        "oracle": "Solo si te curas o escudas: su +25% compensa parcialmente el recorte de Lifebane sobre tu sustento."
+      },
+      "why": "Quemadura continua de 1% HP máx./s por 3s (Scorch) y Lifebane (60% a curaciones/escudos).",
+      "note": "Armadura Radiante aprovecha los múltiples ticks para apilar máxima resistencia mágica."
     },
     {
       "id": "ice-queen-wand",
@@ -359,14 +468,20 @@
       ],
       "counters": {
         "radiant-armor": 3,
-        "tough-boots": 2
+        "tough-boots": 2,
+        "rapid-boots": 1
       },
-      "why": "Daño mágico continuo con ralentización acumulable; Radiant mitiga el daño repetido y Tough Boots reduce el control.",
-      "note": "Daño mágico continuo con ralentización acumulable; Radiant mitiga el daño repetido y Tough Boots reduce el control."
+      "reasons": {
+        "radiant-armor": "Apila DEF Mágica ante habilidades mágicas continuas que disparan Ice Bound.",
+        "tough-boots": "Reduce un 25% la duración de la ralentización (hasta 30%) y aporta DEF Mágica.",
+        "rapid-boots": "Reduce un 35% la duración de ralentización si no necesitas reducción de CC duro."
+      },
+      "why": "Ralentiza hasta un 30% con habilidades continuas y aporta +10% vampirismo de hechizo.",
+      "note": "Combina Armadura Radiante contra el daño sostenido con Botas Resistentes o Rápidas."
     },
     {
       "id": "wishing-lantern",
-      "name_es": "Linterna de los Deseos",
+      "name_es": "Farol de Deseos",
       "name_en": "Wishing Lantern",
       "category": "magic",
       "tags": [
@@ -375,14 +490,20 @@
       ],
       "counters": {
         "radiant-armor": 3,
+        "athenas-shield": 2,
         "queens-wings": 1
       },
-      "why": "Convierte daño mágico en mariposas basadas en tu **HP actual** (no máximo); Radiant amortigua la cadena de impactos mágicos mejor que apilar vida pura.",
-      "note": "Convierte daño mágico en mariposas basadas en tu **HP actual** (no máximo); Radiant amortigua la cadena de impactos mágicos mejor que apilar vida pura."
+      "reasons": {
+        "radiant-armor": "Mitiga con DEF Mágica acumulada la cadena de mariposas mágicas de 8% de HP actual.",
+        "athenas-shield": "Reduce un 25% el daño mágico entrante de las mariposas y retrasa que disparen nuevas cargas.",
+        "queens-wings": "Solo Semitanques: reduce un 30% el daño recibido bajo 40% HP."
+      },
+      "why": "Cada 900 de daño mágico (antes de reducción) lanza mariposas que quitan 8% de tu HP actual.",
+      "note": "Evita apilar solo HP puro sin resistencia mágica; prioriza Armadura Radiante o Escudo de Atenea."
     },
     {
       "id": "divine-glaive",
-      "name_es": "Guja Divina",
+      "name_es": "Glaiva Divina",
       "name_en": "Divine Glaive",
       "category": "magic",
       "tags": [
@@ -391,14 +512,21 @@
       "counters": {
         "guardian-helmet": 3,
         "athenas-shield": 2,
-        "radiant-armor": 2
+        "radiant-armor": 2,
+        "queens-wings": 1
       },
-      "why": "Penetración mágica porcentual: no deja inútil la MR, pero baja el valor de apilarla en exceso; combina HP máximo con la pasiva % de Athena (burst) o Radiant (continuo).",
-      "note": "Penetración mágica porcentual: no deja inútil la MR, pero baja el valor de apilarla en exceso; combina HP máximo con la pasiva % de Athena (burst) o Radiant (continuo)."
+      "reasons": {
+        "guardian-helmet": "Aporta +1.800 HP y pasiva Defender, completamente inmunes al 40–60% de penetración mágica.",
+        "athenas-shield": "Su reducción porcentual (-25% daño mágico por 3s) no se ve penetrada por Glaiva Divina; clave contra ráfaga.",
+        "radiant-armor": "Apila DEF Mágica continua para mitigar daño mágico sostenido incluso tras la penetración %.",
+        "queens-wings": "Reduce un 30% el daño recibido bajo 40% HP, mitigación porcentual que la penetración mágica no atraviesa."
+      },
+      "why": "Penetración mágica de 40% hasta 60% según tu DEF Mágica; reduce el rendimiento de apilar MR en exceso.",
+      "note": "Combina HP máximo (Yelmo del Guardián) con mitigación porcentual (Atenea / Alas de la Reina) o Radiante contra daño continuo."
     },
     {
       "id": "genius-wand",
-      "name_es": "Varita de Genio",
+      "name_es": "Varita Genial",
       "name_en": "Genius Wand",
       "category": "magic",
       "tags": [
@@ -406,25 +534,40 @@
         "sustained_magic"
       ],
       "counters": {
-        "radiant-armor": 3
+        "radiant-armor": 3,
+        "tough-boots": 1,
+        "athenas-shield": 1
       },
-      "why": "Baja tu resistencia mágica con cada golpe repetido; Radiant compensa acumulando reducción por tick.",
-      "note": "Baja tu resistencia mágica con cada golpe repetido; Radiant compensa acumulando reducción por tick."
+      "reasons": {
+        "radiant-armor": "Sus 6 pilas de DEF Mágica compensan directamente la reducción plana de MR (hasta -30 a Lv15) que aplica Genius Wand.",
+        "tough-boots": "Su +18 DEF Mágica neutraliza en early la penetración plana (+10) del ítem.",
+        "athenas-shield": "Su reducción porcentual (-25%) no se ve afectada aunque te reduzcan la DEF Mágica."
+      },
+      "why": "+10 Pen. Mágica plana y reduce tu DEF Mágica por cada golpe repetido (hasta 3 pilas).",
+      "note": "Armadura Radiante contrarresta directamente la pérdida de resistencia mágica por golpe."
     },
     {
       "id": "starlium-scythe",
-      "name_es": "Cosechadora de Estrellas",
+      "name_es": "Guadaña de Estelio",
       "name_en": "Starlium Scythe",
       "category": "magic",
       "tags": [
         "true_damage",
-        "hybrid"
+        "hybrid",
+        "spell_vamp"
       ],
       "counters": {
-        "guardian-helmet": 3
+        "guardian-helmet": 3,
+        "athenas-shield": 1,
+        "dominance-ice": 1
       },
-      "why": "Daño verdadero escalado con poder mágico tras usar habilidad; responde con HP máximo.",
-      "note": "Daño verdadero escalado con poder mágico tras usar habilidad; responde con HP máximo."
+      "reasons": {
+        "guardian-helmet": "Aporta +1.800 HP para absorber el Daño Verdadero de Crisis (ignora la DEF Mágica).",
+        "athenas-shield": "Mitiga el daño de las habilidades mágicas que activan el ciclo de básicos potenciados.",
+        "dominance-ice": "Lifebane recorta al 60% el +8% de vampirismo híbrido del ítem."
+      },
+      "why": "Tras lanzar habilidad, el siguiente básico inflige Daño Verdadero escalado con Poder Mágico cada 1.5s.",
+      "note": "La DEF Mágica no detiene Crisis; prioriza HP máximo con Yelmo del Guardián."
     },
     {
       "id": "concentrated-energy",
@@ -439,25 +582,36 @@
         "dominance-ice": 3,
         "radiant-armor": 2
       },
-      "why": "Vampirismo de hechizo y daño en peleas largas; Dominance Ice corta el robo mágico y Radiant frena el daño sostenido.",
-      "note": "Vampirismo de hechizo y daño en peleas largas; Dominance Ice corta el robo mágico y Radiant frena el daño sostenido."
+      "reasons": {
+        "dominance-ice": "Lifebane recorta al 60% su elevado +20% de vampirismo híbrido.",
+        "radiant-armor": "Apila DEF Mágica en peleas continuas para mitigar el daño sostenido y el +12% de Recharge."
+      },
+      "why": "+20% vampirismo híbrido y hasta +12% de daño mágico extra al mantener 6 pilas en pelea.",
+      "note": "Corta el robo de vida con Lifebane y aguanta las peleas largas con Armadura Radiante."
     },
     {
       "id": "feather-of-heaven",
-      "name_es": "Pluma del Paraíso",
+      "name_es": "Pluma del Cielo",
       "name_en": "Feather of Heaven",
       "category": "magic",
       "tags": [
         "attack_speed",
         "sustained_magic",
-        "on_hit"
+        "on_hit",
+        "lifesteal"
       ],
       "counters": {
         "radiant-armor": 3,
-        "dominance-ice": 2
+        "chastise-pauldron": 2,
+        "dominance-ice": 1
       },
-      "why": "Convierte básicos rápidos en daño mágico repetido; Radiant reduce cada impacto y Dominance Ice frena su AS.",
-      "note": "Convierte básicos rápidos en daño mágico repetido; Radiant reduce cada impacto y Dominance Ice frena su AS."
+      "reasons": {
+        "radiant-armor": "Cada básico mágico carga Holy Blessing, reduciendo drásticamente el daño repetido de Affliction.",
+        "chastise-pauldron": "Reduce su Vel. Ataque al 80%, frenando tanto Affliction como las 5 pilas de Impulse.",
+        "dominance-ice": "Lifebane recorta al 60% el +10% de robo de vida del ítem."
+      },
+      "why": "Convierte básicos rápidos en daño mágico continuo con hasta +50% Vel. Ataque total y +10% robo de vida.",
+      "note": "Prioriza Armadura Radiante y Hombrera de Castigo (Hielo de Dominio solo corta su robo de vida)."
     },
     {
       "id": "clock-of-destiny",
@@ -466,14 +620,22 @@
       "category": "magic",
       "tags": [
         "scaling_magic",
-        "bruiser_magic"
+        "bruiser_magic",
+        "sustained_magic",
+        "heal"
       ],
       "counters": {
         "radiant-armor": 2,
-        "athenas-shield": 2
+        "athenas-shield": 2,
+        "dominance-ice": 1
       },
-      "why": "Escala en peleas medias/largas; elige Radiant para desgaste continuo o Athena si el portador es de burst.",
-      "note": "Escala en peleas medias/largas; elige Radiant para desgaste continuo o Athena si el portador es de burst."
+      "reasons": {
+        "radiant-armor": "Excelente contra magos bruiser que buscan intercambios largos para apilar Destiny.",
+        "athenas-shield": "Mejor opción si el portador combina Reloj del Destino con combos de ráfaga.",
+        "dominance-ice": "Lifebane recorta al 60% la curación de emergencia del 15% HP de Gift."
+      },
+      "why": "Apila DEF Híbrida al dañar con magia y recupera 15% HP/Maná al caer bajo 50%.",
+      "note": "Elige Armadura Radiante para desgaste continuo o Escudo de Atenea para burst."
     },
     {
       "id": "blood-wings",
@@ -489,8 +651,12 @@
         "athenas-shield": 3,
         "dominance-ice": 2
       },
-      "why": "Mucho poder mágico + escudo periódico; Athena frena su ráfaga y Dominance Ice (Lifebane) recorta ese escudo.",
-      "note": "Mucho poder mágico + escudo periódico; Athena frena su ráfaga y Dominance Ice (Lifebane) recorta ese escudo."
+      "reasons": {
+        "athenas-shield": "Mitiga un 25% la ráfaga mágica potenciada por sus +90 de Poder Mágico.",
+        "dominance-ice": "Lifebane recorta al 60% el escudo periódico masivo de Guard."
+      },
+      "why": "+90 Poder Mágico y escudo de 800 (+100% Poder Mágico) que se regenera cada 20s.",
+      "note": "Pókealo cada menos de 20s para evitar que regenere el escudo y usa Lifebane para recortarlo."
     },
     {
       "id": "winter-crown",
@@ -502,9 +668,74 @@
         "tactical"
       ],
       "counters": {},
+      "reasons": {},
       "tactical_only": true,
-      "why": "Invulnerabilidad temporal inmóvil. Fuerza la activa antes de gastar definitiva o prepara CC para cuando termine.",
-      "note": "Invulnerabilidad temporal inmóvil. Fuerza la activa antes de gastar definitiva o prepara CC para cuando termine."
+      "why": "Activa Frozen (2s inmóvil, inseleccionable e inmune a daño; CD 100s) sin cortar definitivas canalizadas.",
+      "note": "Sin counter defensivo directo: fuerza la activa antes de gastar Ultimate y prepara CC al descongelarse."
+    },
+    {
+      "id": "enchanted-talisman",
+      "name_es": "Talismán Encantado",
+      "name_en": "Enchanted Talisman",
+      "category": "magic",
+      "tags": [
+        "sustained_magic",
+        "cdr_spam"
+      ],
+      "counters": {
+        "radiant-armor": 3,
+        "athenas-shield": 1,
+        "tough-boots": 1
+      },
+      "reasons": {
+        "radiant-armor": "El spam continuo de habilidades mágicas (hasta 45% CDR) mantiene activas tus 6 pilas de DEF Mágica.",
+        "athenas-shield": "Útil si sus rotaciones llegan en picos espaciados de burst mágico.",
+        "tough-boots": "Reduce un 25% la duración del CC si el spam constante incluye control o ralentización."
+      },
+      "why": "Sube el tope de CDR a 45% y regenera 15% Maná Máx. cada 10s para spamear habilidades sin límite.",
+      "note": "Armadura Radiante brilla frente a magos de spam continuo con Talismán Encantado."
+    },
+    {
+      "id": "flask-of-the-oasis",
+      "name_es": "Frasco del Oasis",
+      "name_en": "Flask of the Oasis",
+      "category": "magic",
+      "tags": [
+        "heal",
+        "shield",
+        "support"
+      ],
+      "counters": {
+        "dominance-ice": 3
+      },
+      "reasons": {
+        "dominance-ice": "Lifebane recorta al 60% tanto su +12% de efecto de curación como el escudo salvavidas Blessing bajo 35% HP."
+      },
+      "why": "+12% curación y otorga un escudo enorme (100×Nivel) más -2s CD cuando un aliado baja de 35% HP.",
+      "note": "Prioriza Lifebane (Hielo de Dominio en Tanque o Varita Resplandeciente en Soporte a distancia) para neutralizar al soporte rival."
+    },
+    {
+      "id": "fleeting-time",
+      "name_es": "Tiempo Fugaz",
+      "name_en": "Fleeting Time",
+      "category": "magic",
+      "tags": [
+        "ulti_reset",
+        "tactical"
+      ],
+      "counters": {
+        "immortality": 2,
+        "winter-crown": 2,
+        "tough-boots": 1
+      },
+      "reasons": {
+        "immortality": "Evita regalar una baja rápida que reinicie el 30% del enfriamiento del Ultimate rival.",
+        "winter-crown": "La inmunidad de 2s absorbe la definitiva enemiga y frena el encadenamiento de bajas.",
+        "tough-boots": "Reduce un 25% la duración del CC si las definitivas repetidas son de control o iniciación."
+      },
+      "tactical_only": true,
+      "why": "Cada baja o asistencia reduce el enfriamiento actual del Ultimate rival un 30%.",
+      "note": "Evita morir aislado al inicio de la pelea para no regalar el reinicio de definitiva al enemigo."
     }
   ]
 }

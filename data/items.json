@@ -840,7 +840,7 @@
         "true_damage"
       ],
       "stats": "HP +1800, Regen. HP +20",
-      "passive_short": "Tras 5s sin combate recupera 2,5% de HP máximo por segundo.",
+      "passive_short": "Tras 5s fuera de combate recupera 2,5% de HP máximo/s; Defender: al recibir >500 de daño en un golpe recupera 30 (+0,3% HP máx.)% del exceso.",
       "stat_tags": [
         "hp_regen"
       ],
