@@ -1,0 +1,19 @@
+{
+  "name": "MLBB Counter Build · Counter a Ítems",
+  "short_name": "MLBB Counter",
+  "description": "Generador automático de counter-builds de 6 slots para Tanques y Soportes en Mobile Legends: Bang Bang (Patch 2.2.38).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a101d",
+  "theme_color": "#f4f6fa",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

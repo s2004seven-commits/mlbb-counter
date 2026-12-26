@@ -1123,4 +1123,10 @@
   }
 
   init();
+
+  if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof location !== 'undefined' && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => { /* ignorar */ });
+    });
+  }
 })();
