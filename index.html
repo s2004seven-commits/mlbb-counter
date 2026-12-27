@@ -35,41 +35,88 @@
     <section id="viewItemCounters" class="view-panel" aria-label="Counter a Ítems">
       <div class="ic-layout">
         <div class="ic-col-left">
-          <div class="ic-search-bar" role="search" aria-label="Filtrar ítems rivales">
-            <span class="ic-search-icon" aria-hidden="true">⌕</span>
-            <label class="sr-only" for="icSearch">Filtrar ítem rival (español o inglés)</label>
-            <input id="icSearch" type="search" autocomplete="off" spellcheck="false"
-                   placeholder="Filtrar ítem rival (ES o EN)…">
-            <button type="button" class="ic-search-clear" id="icSearchClear" aria-label="Limpiar búsqueda" hidden>✕</button>
-          </div>
-          <div id="icSearchEmpty" class="ic-search-empty" hidden>No se encontraron ítems que coincidan con la búsqueda.</div>
+          <section class="card ic-picker-card" id="icPickerCard" data-tab="physical" data-show-heads="false" aria-label="Selector de ítems rivales">
+            <div class="ic-picker-top">
+              <div class="ic-search-bar" role="search" aria-label="Filtrar ítems rivales">
+                <span class="ic-search-icon" aria-hidden="true">⌕</span>
+                <label class="sr-only" for="icSearch">Buscar ítem rival (español o inglés)</label>
+                <input id="icSearch" type="search" autocomplete="off" spellcheck="false"
+                       placeholder="Buscar ítem rival (ES o EN)…">
+                <kbd class="ic-search-kbd" aria-hidden="true">/</kbd>
+                <button type="button" class="ic-search-clear" id="icSearchClear" aria-label="Limpiar búsqueda" hidden>✕</button>
+              </div>
 
-          <section class="card card-phys" id="icPhysCard" aria-label="Ítems de daño físico">
-            <div class="section-row ic-section-row">
-              <div class="section-title"><span class="sec-ico" aria-hidden="true">⚔️</span> Daño Físico <span class="muted">(selecciona sin límite)</span></div>
-              <span class="count-pill phys" id="icPhysCount">0 seleccionados</span>
+              <div class="ic-cat-tabs" id="icCatTabs" role="tablist" aria-label="Categorías de ítems rivales">
+                <button type="button" role="tab" class="ic-cat-tab active" data-cat="physical" aria-selected="true">
+                  <span class="ic-tab-label"><span class="ic-tab-ico" aria-hidden="true">⚔️</span> Ataque</span>
+                  <span class="ic-tab-meta">
+                    <span class="ic-tab-total" id="icTabTotalPhys">18</span>
+                    <span class="ic-tab-sel phys" id="icTabSelPhys" hidden>0</span>
+                  </span>
+                </button>
+                <button type="button" role="tab" class="ic-cat-tab" data-cat="magic" aria-selected="false">
+                  <span class="ic-tab-label"><span class="ic-tab-ico" aria-hidden="true">✨</span> Magia</span>
+                  <span class="ic-tab-meta">
+                    <span class="ic-tab-total" id="icTabTotalMagic">15</span>
+                    <span class="ic-tab-sel magic" id="icTabSelMagic" hidden>0</span>
+                  </span>
+                </button>
+                <button type="button" role="tab" class="ic-cat-tab" data-cat="defense" aria-selected="false">
+                  <span class="ic-tab-label"><span class="ic-tab-ico" aria-hidden="true">🛡️</span> Defensa</span>
+                  <span class="ic-tab-meta">
+                    <span class="ic-tab-total" id="icTabTotalDef">14</span>
+                    <span class="ic-tab-sel def" id="icTabSelDef" hidden>0</span>
+                  </span>
+                </button>
+                <button type="button" role="tab" class="ic-cat-tab" data-cat="all" aria-selected="false">
+                  <span class="ic-tab-label">Todos</span>
+                  <span class="ic-tab-meta">
+                    <span class="ic-tab-total" id="icTabTotalAll">47</span>
+                    <span class="ic-tab-sel all" id="icTabSelAll" hidden>0</span>
+                  </span>
+                </button>
+              </div>
             </div>
-            <div id="icPhysicalGrid" class="ic-grid ic-grid-phys" aria-label="Ítems físicos"></div>
-          </section>
 
-          <section class="card card-magic" id="icMagicCard" aria-label="Ítems de daño mágico">
-            <div class="section-row ic-section-row">
-              <div class="section-title"><span class="sec-ico" aria-hidden="true">✨</span> Daño Mágico <span class="muted">(selecciona sin límite)</span></div>
-              <span class="count-pill magic" id="icMagicCount">0 seleccionados</span>
+            <div class="ic-selected-tray" id="icSelectedTray" hidden aria-label="Ítems rivales seleccionados">
+              <div class="ic-tray-head">
+                <span class="ic-tray-title" id="icTrayTitle">Seleccionados (0)</span>
+                <button type="button" class="ic-tray-clear" id="icTrayClear">Limpiar todo</button>
+              </div>
+              <div class="ic-selected-chips" id="icSelectedChips"></div>
             </div>
-            <div id="icMagicGrid" class="ic-grid ic-grid-magic" aria-label="Ítems mágicos"></div>
-          </section>
 
-          <section class="card card-def" id="icDefenseCard" aria-label="Ítems de defensa rival">
-            <div class="section-row ic-section-row">
-              <div class="section-title"><span class="sec-ico" aria-hidden="true">🛡️</span> Defensa <span class="muted">(selecciona sin límite)</span></div>
-              <span class="count-pill def" id="icDefCount">0 seleccionados</span>
+            <div id="icSearchEmpty" class="ic-search-empty" hidden>No se encontraron ítems que coincidan con la búsqueda.</div>
+
+            <div class="ic-groups">
+              <div class="ic-group" id="icPhysGroup" data-cat="physical">
+                <div class="ic-group-head phys">
+                  <span class="ic-group-title"><span class="sec-ico" aria-hidden="true">⚔️</span> Daño Físico</span>
+                  <span class="count-pill phys" id="icPhysCount">0 seleccionados</span>
+                </div>
+                <div id="icPhysicalGrid" class="ic-grid ic-grid-phys" aria-label="Ítems físicos"></div>
+              </div>
+
+              <div class="ic-group" id="icMagicGroup" data-cat="magic" hidden>
+                <div class="ic-group-head magic">
+                  <span class="ic-group-title"><span class="sec-ico" aria-hidden="true">✨</span> Daño Mágico</span>
+                  <span class="count-pill magic" id="icMagicCount">0 seleccionados</span>
+                </div>
+                <div id="icMagicGrid" class="ic-grid ic-grid-magic" aria-label="Ítems mágicos"></div>
+              </div>
+
+              <div class="ic-group" id="icDefenseGroup" data-cat="defense" hidden>
+                <div class="ic-group-head def">
+                  <span class="ic-group-title"><span class="sec-ico" aria-hidden="true">🛡️</span> Defensa</span>
+                  <span class="count-pill def" id="icDefCount">0 seleccionados</span>
+                </div>
+                <div id="icDefenseGrid" class="ic-grid ic-grid-def" aria-label="Ítems de defensa"></div>
+              </div>
             </div>
-            <div id="icDefenseGrid" class="ic-grid ic-grid-def" aria-label="Ítems de defensa"></div>
           </section>
         </div>
 
-        <section class="card build-card" aria-label="Build counter automática">
+        <section class="card build-card" id="icBuildCard" aria-label="Build counter automática">
           <div class="build-head">
             <div>
               <div class="section-title">Tu Build Counter</div>
@@ -96,6 +143,14 @@
         </section>
       </div>
     </section>
+
+    <div class="ic-mobile-bar" id="icMobileBar" hidden aria-label="Ir a tu build counter">
+      <div class="ic-mobile-bar-info">
+        <strong id="icMobileBarCount">0 ítems</strong>
+        <span id="icMobileBarGold">0 oro</span>
+      </div>
+      <button type="button" class="ic-mobile-jump" id="icMobileJump">Ver build ↓</button>
+    </div>
 
     <footer class="foot">Datos: mlbbhub.com · Patch 2.2.38 · sin dependencias externas</footer>
   </main>

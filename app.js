@@ -19,14 +19,33 @@
     icSearch: $('icSearch'),
     icSearchClear: $('icSearchClear'),
     icSearchEmpty: $('icSearchEmpty'),
-    icPhysCard: $('icPhysCard'),
-    icMagicCard: $('icMagicCard'),
-    icDefenseCard: $('icDefenseCard'),
+    icPickerCard: $('icPickerCard'),
+    icCatTabs: $('icCatTabs'),
+    icTabTotalPhys: $('icTabTotalPhys'),
+    icTabTotalMagic: $('icTabTotalMagic'),
+    icTabTotalDef: $('icTabTotalDef'),
+    icTabTotalAll: $('icTabTotalAll'),
+    icTabSelPhys: $('icTabSelPhys'),
+    icTabSelMagic: $('icTabSelMagic'),
+    icTabSelDef: $('icTabSelDef'),
+    icTabSelAll: $('icTabSelAll'),
+    icSelectedTray: $('icSelectedTray'),
+    icTrayTitle: $('icTrayTitle'),
+    icTrayClear: $('icTrayClear'),
+    icSelectedChips: $('icSelectedChips'),
+    icPhysGroup: $('icPhysGroup'),
+    icMagicGroup: $('icMagicGroup'),
+    icDefenseGroup: $('icDefenseGroup'),
     icPhysicalGrid: $('icPhysicalGrid'),
     icMagicGrid: $('icMagicGrid'),
     icDefenseGrid: $('icDefenseGrid'),
+    icBuildCard: $('icBuildCard'),
     icBuildStrip: $('icBuildStrip'),
     icBuildList: $('icBuildList'),
+    icMobileBar: $('icMobileBar'),
+    icMobileBarCount: $('icMobileBarCount'),
+    icMobileBarGold: $('icMobileBarGold'),
+    icMobileJump: $('icMobileJump'),
     icTactical: $('icTactical'),
     icTacticalList: $('icTacticalList'),
     icClearBtn: $('icClearBtn'),
@@ -45,6 +64,7 @@
   const state = {
     mode: 'tank',
     theme: 'light',
+    activeTab: 'physical',
     searchQuery: '',
     items: [],
     itemById: {},
@@ -55,6 +75,10 @@
     selectedDamageItems: new Set(),
     icSemiTank: false,
     icSelfSustain: null, // null = automático por modo (tank: false, support: true)
+    buildInView: false,
+    lastSelCount: 0,
+    lastSlotTotal: 0,
+    lastTotalGold: 0,
   };
 
   function escapeHtml(s) {
@@ -163,6 +187,67 @@
     return makeItemIcon(item, 'ic-icon-wrap');
   }
 
+  function setActiveTab(cat) {
+    const valid = ['physical', 'magic', 'defense', 'all'];
+    state.activeTab = valid.includes(cat) ? cat : 'physical';
+    if (state.searchQuery) {
+      state.searchQuery = '';
+      if (el.icSearch) el.icSearch.value = '';
+    }
+    if (el.icPickerCard) el.icPickerCard.dataset.tab = state.activeTab;
+    if (el.icCatTabs) {
+      const tabs = el.icCatTabs.querySelectorAll('.ic-cat-tab');
+      for (const tab of tabs) {
+        const isActive = tab.dataset.cat === state.activeTab;
+        tab.classList.toggle('active', isActive);
+        tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      }
+    }
+    renderDamageGrid();
+  }
+
+  function renderSelectedTray() {
+    if (!el.icSelectedTray || !el.icSelectedChips) return;
+    const ids = [...state.selectedDamageItems].filter((id) => !!state.damageItemById[id]);
+    const hasSel = ids.length > 0;
+    el.icSelectedTray.hidden = !hasSel;
+    if (document.body && document.body.classList) {
+      document.body.classList.toggle('has-selection', hasSel);
+    }
+    if (!hasSel) {
+      el.icSelectedChips.innerHTML = '';
+      if (el.icTrayTitle) el.icTrayTitle.textContent = 'Seleccionados (0)';
+      return;
+    }
+    if (el.icTrayTitle) el.icTrayTitle.textContent = `Seleccionados (${ids.length})`;
+    el.icSelectedChips.innerHTML = '';
+    for (const id of ids) {
+      const item = state.damageItemById[id];
+      const catCls = item.category === 'magic' ? 'magic' : item.category === 'defense' ? 'def' : 'phys';
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = `ic-sel-chip ${catCls}`;
+      chip.title = `Quitar ${item.name_es}`;
+      chip.setAttribute('aria-label', `Quitar ${item.name_es}`);
+      const icon = makeItemIcon(item, 'icon-chip');
+      const label = document.createElement('span');
+      label.className = 'ic-sel-chip-name';
+      label.textContent = item.name_es;
+      const close = document.createElement('span');
+      close.className = 'ic-sel-chip-x';
+      close.setAttribute('aria-hidden', 'true');
+      close.textContent = '×';
+      chip.append(icon, label, close);
+      chip.addEventListener('click', () => {
+        state.selectedDamageItems.delete(id);
+        renderDamageGrid();
+        renderItemCountersBuild();
+        saveSelection();
+      });
+      el.icSelectedChips.appendChild(chip);
+    }
+  }
+
   function renderDamageGrid() {
     if (!el.icPhysicalGrid || !el.icMagicGrid || !el.icDefenseGrid) return;
     const phys = state.damageItems.filter((i) => i.category === 'physical');
@@ -179,9 +264,30 @@
     };
 
     const applyCountsAndFilter = () => {
-      if (el.icPhysCount) el.icPhysCount.textContent = `${phys.filter((i) => state.selectedDamageItems.has(i.id)).length} seleccionados`;
-      if (el.icMagicCount) el.icMagicCount.textContent = `${mag.filter((i) => state.selectedDamageItems.has(i.id)).length} seleccionados`;
-      if (el.icDefCount) el.icDefCount.textContent = `${def.filter((i) => state.selectedDamageItems.has(i.id)).length} seleccionados`;
+      const cPhys = phys.filter((i) => state.selectedDamageItems.has(i.id)).length;
+      const cMag = mag.filter((i) => state.selectedDamageItems.has(i.id)).length;
+      const cDef = def.filter((i) => state.selectedDamageItems.has(i.id)).length;
+      const cAll = cPhys + cMag + cDef;
+
+      if (el.icPhysCount) el.icPhysCount.textContent = `${cPhys} seleccionado${cPhys === 1 ? '' : 's'}`;
+      if (el.icMagicCount) el.icMagicCount.textContent = `${cMag} seleccionado${cMag === 1 ? '' : 's'}`;
+      if (el.icDefCount) el.icDefCount.textContent = `${cDef} seleccionado${cDef === 1 ? '' : 's'}`;
+
+      if (el.icTabTotalPhys) el.icTabTotalPhys.textContent = String(phys.length);
+      if (el.icTabTotalMagic) el.icTabTotalMagic.textContent = String(mag.length);
+      if (el.icTabTotalDef) el.icTabTotalDef.textContent = String(def.length);
+      if (el.icTabTotalAll) el.icTabTotalAll.textContent = String(phys.length + mag.length + def.length);
+
+      const syncTabBadge = (node, count) => {
+        if (!node) return;
+        node.textContent = String(count);
+        node.hidden = count === 0;
+      };
+      syncTabBadge(el.icTabSelPhys, cPhys);
+      syncTabBadge(el.icTabSelMagic, cMag);
+      syncTabBadge(el.icTabSelDef, cDef);
+      syncTabBadge(el.icTabSelAll, cAll);
+
       if (el.icSearchClear) el.icSearchClear.hidden = !state.searchQuery;
 
       const syncGrid = (grid) => {
@@ -199,10 +305,29 @@
       const vPhys = syncGrid(el.icPhysicalGrid);
       const vMag = syncGrid(el.icMagicGrid);
       const vDef = syncGrid(el.icDefenseGrid);
-      if (el.icPhysCard) el.icPhysCard.hidden = !!q && vPhys === 0;
-      if (el.icMagicCard) el.icMagicCard.hidden = !!q && vMag === 0;
-      if (el.icDefenseCard) el.icDefenseCard.hidden = !!q && vDef === 0;
+
+      if (el.icCatTabs) {
+        if (q) el.icCatTabs.dataset.searching = 'true';
+        else delete el.icCatTabs.dataset.searching;
+      }
+      if (el.icPickerCard) {
+        el.icPickerCard.dataset.tab = state.activeTab;
+        el.icPickerCard.dataset.showHeads = (state.activeTab === 'all' || !!q) ? 'true' : 'false';
+      }
+
+      if (q) {
+        if (el.icPhysGroup) el.icPhysGroup.hidden = vPhys === 0;
+        if (el.icMagicGroup) el.icMagicGroup.hidden = vMag === 0;
+        if (el.icDefenseGroup) el.icDefenseGroup.hidden = vDef === 0;
+      } else {
+        const showAll = state.activeTab === 'all';
+        if (el.icPhysGroup) el.icPhysGroup.hidden = !(showAll || state.activeTab === 'physical');
+        if (el.icMagicGroup) el.icMagicGroup.hidden = !(showAll || state.activeTab === 'magic');
+        if (el.icDefenseGroup) el.icDefenseGroup.hidden = !(showAll || state.activeTab === 'defense');
+      }
+
       if (el.icSearchEmpty) el.icSearchEmpty.hidden = !q || (vPhys + vMag + vDef > 0);
+      renderSelectedTray();
     };
 
     const sameOrder = (grid, list) => grid.children.length === list.length && list.every((it, idx) => grid.children[idx].dataset.id === it.id);
@@ -220,7 +345,7 @@
       btn.className = 'ic-item' + (state.selectedDamageItems.has(item.id) ? ' selected' : '');
       btn.dataset.id = item.id;
       btn.setAttribute('aria-pressed', state.selectedDamageItems.has(item.id) ? 'true' : 'false');
-      btn.title = `${item.name_es} · ${item.name_en}`;
+      btn.title = `${item.name_es} · ${item.name_en}${item.why ? ' — ' + item.why : ''}`;
       const check = document.createElement('span');
       check.className = 'ic-check';
       check.textContent = '✓';
@@ -290,7 +415,7 @@
       };
     }
 
-    const warriorScore = physCount * 2 + warriorExp * 1.5 + (ctx.mode === 'tank' && physCount > 0 ? 1 : 0);
+    const warriorScore = physCount * 2 + warriorExp * 1.5 + (ctx.mode === 'tank' && physCount > magicCount ? 1 : 0);
     const toughScore = magicCount * 2.2 + toughExp * 2 + (physCount === magicCount && physCount > 0 ? 0.5 : 0);
     addCand(
       'warrior-boots',
@@ -711,6 +836,18 @@
         ? `Botas + ${rows.length} ítem${rows.length === 1 ? '' : 's'} (${slotTotal}/6 slots) · orden de compra`
         : 'Selecciona ítems enemigos para ver counters automáticos';
     }
+    if (el.icMobileBar) {
+      state.lastSelCount = selected.length;
+      state.lastSlotTotal = slotTotal;
+      state.lastTotalGold = totalGold;
+      el.icMobileBar.hidden = selected.length === 0 || !!state.buildInView;
+      if (el.icMobileBarCount) {
+        el.icMobileBarCount.textContent = `${selected.length} ítem${selected.length === 1 ? '' : 's'} · ${slotTotal}/6 slots`;
+      }
+      if (el.icMobileBarGold) {
+        el.icMobileBarGold.textContent = `${gold(totalGold)} oro`;
+      }
+    }
 
     // Barra de contexto (rol + toggles rápidos)
     if (el.icContextBar) {
@@ -1072,9 +1209,17 @@
     }
     if (el.themeToggle) {
       el.themeToggle.addEventListener('click', () => {
+        const cls = document.body && document.body.classList;
+        if (cls) cls.add('theme-switching');
         state.theme = state.theme === 'dark' ? 'light' : 'dark';
         renderTheme();
         saveSelection();
+        if (cls) {
+          void document.body.offsetHeight;
+          const done = () => cls.remove('theme-switching');
+          if (typeof requestAnimationFrame === 'function') requestAnimationFrame(done);
+          else setTimeout(done, 0);
+        }
       });
     }
     if (el.icSearch) {
@@ -1093,12 +1238,60 @@
         renderDamageGrid();
       });
     }
-    if (el.icClearBtn) {
-      el.icClearBtn.addEventListener('click', () => {
-        state.selectedDamageItems.clear();
-        renderDamageGrid();
-        renderItemCountersBuild();
-        saveSelection();
+    if (el.icCatTabs) {
+      el.icCatTabs.addEventListener('click', (e) => {
+        const tab = e.target && e.target.closest ? e.target.closest('.ic-cat-tab') : null;
+        if (!tab || !tab.dataset.cat) return;
+        setActiveTab(tab.dataset.cat);
+      });
+    }
+    const clearAll = () => {
+      state.selectedDamageItems.clear();
+      renderDamageGrid();
+      renderItemCountersBuild();
+      saveSelection();
+    };
+    if (el.icClearBtn) el.icClearBtn.addEventListener('click', clearAll);
+    if (el.icTrayClear) el.icTrayClear.addEventListener('click', clearAll);
+    if (el.icMobileJump && el.icBuildCard) {
+      el.icMobileJump.addEventListener('click', () => {
+        if (el.icBuildCard.scrollIntoView) {
+          el.icBuildCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+    if (el.icBuildCard && el.icMobileBar && typeof IntersectionObserver === 'function') {
+      const obs = new IntersectionObserver((entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        state.buildInView = entry.isIntersecting;
+        el.icMobileBar.hidden = state.lastSelCount === 0 || !!state.buildInView;
+      }, { threshold: 0.12 });
+      obs.observe(el.icBuildCard);
+    }
+    if (el.icSearch) {
+      el.icSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (state.searchQuery) {
+            state.searchQuery = '';
+            el.icSearch.value = '';
+            renderDamageGrid();
+          } else if (el.icSearch.blur) {
+            el.icSearch.blur();
+          }
+        }
+      });
+    }
+    if (document.addEventListener) {
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+        const t = e.target;
+        const tag = t && t.tagName ? t.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || (t && t.isContentEditable)) return;
+        if (el.icSearch && el.icSearch.focus) {
+          e.preventDefault();
+          el.icSearch.focus();
+        }
       });
     }
   }

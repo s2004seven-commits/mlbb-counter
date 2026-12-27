@@ -523,13 +523,13 @@
       "counters": [
         "anti_heal",
         "heal",
-        "shield",
-        "attack_speed"
+        "shield"
       ],
       "stats": "DEF Física +40, DEF Mágica +40, Vel. Movimiento +5%",
       "passive_short": "Lifebane: aura que reduce curación y escudos al 60% (1s); +8 DEF por enemigo cercano hasta +40.",
       "stat_tags": [
-        "def_fisica"
+        "def_fisica",
+        "def_magica"
       ],
       "exclude_as_counter": [
         "burst_magic"
