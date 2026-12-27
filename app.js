@@ -379,8 +379,9 @@
       let bucket = 1;
       if (id === 'immortality' || id === 'winter-crown') bucket = 3;
       else if (id === 'queens-wings' || id === 'oracle') bucket = 2;
-      else if (id === 'guardian-helmet') bucket = (maxBucket1Score === -Infinity || row.rankScore > maxBucket1Score || row.score >= 6) ? 1 : 2;
+      else if (id === 'guardian-helmet') bucket = (maxBucket1Score === -Infinity || row.rankScore > maxBucket1Score || row.score >= 5) ? 1 : 2;
       else if (maxScore >= 5 && row.score <= 2) bucket = 2;
+      else if (row.score === 1 && row.covered.every((d) => d.tactical_only)) bucket = 2;
       return { ...row, bucket };
     });
 
@@ -397,7 +398,7 @@
       const slotNum = idx + 2; // slot 1 = Botas
       let phase = 'Mid';
       if (row.bucket === 3) phase = 'Late';
-      else if (slotNum === 2) phase = (row.def.id === 'oracle' || row.def.id === 'queens-wings') ? 'Mid' : 'Early';
+      else if (slotNum === 2) phase = row.bucket === 2 ? 'Mid' : 'Early';
       else if (slotNum <= 4) phase = 'Mid';
       else phase = 'Late';
       return { ...row, slotNum, phase };

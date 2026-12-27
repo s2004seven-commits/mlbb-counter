@@ -167,7 +167,7 @@
       ],
       "counters": {
         "guardian-helmet": 3,
-        "antique-cuirass": 2,
+        "antique-cuirass": 1,
         "queens-wings": 2,
         "immortality": 2
       },
@@ -214,8 +214,8 @@
         "burst_phys"
       ],
       "counters": {
-        "antique-cuirass": 2,
-        "guardian-helmet": 2,
+        "antique-cuirass": 3,
+        "guardian-helmet": 1,
         "warrior-boots": 1
       },
       "reasons": {
@@ -558,7 +558,7 @@
       ],
       "counters": {
         "guardian-helmet": 3,
-        "athenas-shield": 1,
+        "athenas-shield": 2,
         "dominance-ice": 1
       },
       "reasons": {
@@ -625,8 +625,8 @@
         "heal"
       ],
       "counters": {
-        "radiant-armor": 2,
-        "athenas-shield": 2,
+        "radiant-armor": 3,
+        "athenas-shield": 1,
         "dominance-ice": 1
       },
       "reasons": {
