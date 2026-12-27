@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const APP_VER = '2.2.38-5';
+  const APP_VER = '2.2.38-6';
   const SEL_KEY = 'mlbb-counter.selection.v1';
 
   const PRESETS = [
@@ -120,6 +120,7 @@
 
   function renderTheme() {
     const isDark = state.theme === 'dark';
+    if (document.documentElement) document.documentElement.dataset.theme = state.theme;
     document.body.dataset.theme = state.theme;
     const metaTheme = document.querySelector && document.querySelector('meta[name="theme-color"]');
     if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0b1120' : '#f4f6fa');
@@ -131,6 +132,7 @@
   }
 
   function renderMode() {
+    if (document.documentElement) document.documentElement.dataset.mode = state.mode;
     document.body.dataset.mode = state.mode;
     if (el.modeTank) {
       el.modeTank.classList.toggle('active', state.mode === 'tank');

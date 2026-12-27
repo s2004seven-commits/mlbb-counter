@@ -1,5 +1,6 @@
 /* MLBB Counter Build — Counter a Ítems (Tema Claro y Oscuro MLBB, vanilla CSS sin dependencias) */
 :root {
+  color-scheme: light;
   --bg: #f3f6fb;
   --bg-glow: rgba(212, 162, 56, 0.14);
   --card: #ffffff;
@@ -58,6 +59,7 @@
   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
+html[data-mode="support"],
 body[data-mode="support"] {
   --bg-glow: rgba(79, 70, 229, 0.14);
   --accent: #4f46e5;
@@ -66,7 +68,9 @@ body[data-mode="support"] {
 }
 
 /* ===== Tema Oscuro MLBB ===== */
+html[data-theme="dark"],
 body[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #0a101d;
   --bg-glow: rgba(212, 162, 56, 0.16);
   --card: #111a2b;
@@ -121,15 +125,27 @@ body[data-theme="dark"] {
   --shadow-hover: 0 10px 26px rgba(2, 6, 23, 0.5);
   --icon-frame: #3b4f73;
 }
+html[data-theme="dark"][data-mode="support"],
 body[data-theme="dark"][data-mode="support"] {
   --bg-glow: rgba(99, 102, 241, 0.2);
 }
 
 * { box-sizing: border-box; }
-html, body {
+html {
   margin: 0;
   padding: 0;
   min-height: 100%;
+  background-color: var(--bg);
+}
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
   background-color: var(--bg);
   background-image: radial-gradient(ellipse 900px 380px at 50% -110px, var(--bg-glow), transparent 72%);
   background-repeat: no-repeat;
@@ -138,7 +154,6 @@ html, body {
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
-body { min-width: 320px; overflow-x: hidden; }
 body.theme-switching,
 body.theme-switching * {
   transition: none !important;
@@ -160,9 +175,13 @@ body.theme-switching * {
 }
 
 .app {
+  width: 100%;
   max-width: 1340px;
   margin: 0 auto;
   padding: 18px 28px 28px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 /* ===== Header ===== */
@@ -786,7 +805,8 @@ h1 {
   text-align: center;
   font: 600 11.5px/1.4 var(--mono);
   color: var(--muted);
-  margin-top: 20px;
+  margin-top: auto;
+  padding-top: 20px;
 }
 
 /* ===== Layout Counter a Ítems ===== */
