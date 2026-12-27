@@ -2,6 +2,7 @@
 (() => {
   'use strict';
 
+  const APP_VER = '2.2.38-5';
   const SEL_KEY = 'mlbb-counter.selection.v1';
 
   const PRESETS = [
@@ -1299,7 +1300,10 @@
   async function init() {
     loadSelection();
     try {
-      const [ir, cr] = await Promise.all([fetch('data/items.json'), fetch('data/item-counters.json')]);
+      const [ir, cr] = await Promise.all([
+        fetch(`data/items.json?v=${APP_VER}`, { cache: 'no-cache' }),
+        fetch(`data/item-counters.json?v=${APP_VER}`, { cache: 'no-cache' }),
+      ]);
       if (!ir.ok || !cr.ok) throw new Error('No se pudieron leer los JSON');
       const [id, cd] = await Promise.all([ir.json(), cr.json()]);
       state.itemsMeta = id.meta;
@@ -1330,7 +1334,14 @@
 
   if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof location !== 'undefined' && /^https?:$/.test(location.protocol)) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => { /* ignorar */ });
+      const hadController = !!navigator.serviceWorker.controller;
+      let reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hadController || reloaded) return;
+        reloaded = true;
+        window.location.reload();
+      });
+      navigator.serviceWorker.register(`./sw.js?v=${APP_VER}`, { updateViaCache: 'none' }).catch(() => { /* ignorar */ });
     });
   }
 })();
